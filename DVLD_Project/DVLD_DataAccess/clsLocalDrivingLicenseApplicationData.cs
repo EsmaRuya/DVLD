@@ -2,12 +2,10 @@
 using System.Data;
 using System.Data.SqlClient;
 
-
 namespace DVLD_DataAccess
 {
     public class clsLocalDrivingLicenseApplicationData
     {
-
         public static bool GetLocalDrivingLicenseApplicationInfoByID(int LocalDrivingLicenseApplicationId, ref int ApplicationId, ref int LicenseClassId)
         {
             bool isFound = false;
@@ -216,6 +214,151 @@ namespace DVLD_DataAccess
             return (rowsEffected > 0);
         }
 
+        public static bool DoesPassTestType(int LocalDrivingLicenseApplicationId, int TestTypeId)
+        {
+            bool result = false;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString);
+            string query = @"SELECT TOP 1 TestResult FROM LocalDrivingLicenseApplications
+                            INNER JOIN TestAppointments 
+                            ON LocalDrivingLicenseApplications.LocalDrivingLicenseApplicationId = TestAppointments.LocalDrivingLicenseApplicationId
+                            INNER JOIN Tests
+                            ON TestAppointments.TestAppointmentId = Tests.TestAppointmentId
+                            WHERE (LocalDrivingLicenseApplications.LocalDrivingLicenseApplicationId = @LocalDrivingLicenseApplicationId)
+                            AND (TestAppointments.TestTypeId = @TestTypeId)
+                            ORDER BY TestAppointments.TestAppointmentId DESC";
+
+            SqlCommand cmd = new SqlCommand(query, connection);
+            cmd.Parameters.AddWithValue("@LocalDrivingLicenseApplicationId", LocalDrivingLicenseApplicationId);
+            cmd.Parameters.AddWithValue("@TestTypeId", TestTypeId);
+
+            try
+            {
+                connection.Open();
+                object res = cmd.ExecuteScalar();
+                if(res != null && bool.TryParse(res.ToString(), out bool resl))
+                {
+                    result = true;
+                }
+            }
+            catch (Exception ex) 
+            {
+                throw; // hanlde it later
+            }
+            finally { connection.Close(); }
+
+            return result;
+        }
+
+        public static bool DoesAttendTestType(int LocalDrivingLicenseApplicationId, int TestTypeId)
+        {
+            bool isFound = false;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString);
+            string query = @"SELECT TOP 1 Found = 1 FROM LocalDrivingLicenseApplications
+                            INNER JOIN TestAppointments 
+                            ON LocalDrivingLicenseApplications.LocalDrivingLicenseApplicationId = TestAppointments.LocalDrivingLicenseApplicationId
+                            INNER JOIN Tests
+                            ON TestAppointments.TestAppointmentId = Tests.TestAppointmentId
+                            WHERE (LocalDrivingLicenseApplications.LocalDrivingLicenseApplicationId = @LocalDrivingLicenseApplicationId)
+                            AND (TestAppointments.TestTypeId = @TestTypeId)
+                            ORDER BY TestAppointments.TestAppointmentId DESC";
+
+            SqlCommand cmd = new SqlCommand(query, connection);
+            cmd.Parameters.AddWithValue("@LocalDrivingLicenseApplicationId", LocalDrivingLicenseApplicationId);
+            cmd.Parameters.AddWithValue("@TestTypeId", TestTypeId);
+
+            try
+            {
+                connection.Open();
+                object result = cmd.ExecuteScalar();
+                if (result != null )
+                {
+                    isFound = true;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw; // hanlde it later
+            }
+            finally { connection.Close(); }
+
+            return isFound;
+        }
+
+        public static byte TotalTrialPerTest(int LocalDrivingLicenseApplicationId, int TestTypeId)
+        {
+            byte TotalTrialsPerTest = 0;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString);
+            string query = @"SELECT TotalTrialsPerTest FROM LocalDrivingLicenseApplications
+                            INNER JOIN TestAppointments 
+                            ON LocalDrivingLicenseApplications.LocalDrivingLicenseApplicationId = TestAppointments.LocalDrivingLicenseApplicationId
+                            INNER JOIN Tests
+                            ON TestAppointments.TestAppointmentId = Tests.TestAppointmentId
+                            WHERE (LocalDrivingLicenseApplications.LocalDrivingLicenseApplicationId = @LocalDrivingLicenseApplicationId)
+                            AND (TestAppointments.TestTypeId = @TestTypeId)
+                            ORDER BY TestAppointments.TestAppointmentId DESC";
+
+            SqlCommand cmd = new SqlCommand(query, connection);
+            cmd.Parameters.AddWithValue("@LocalDrivingLicenseApplicationId", LocalDrivingLicenseApplicationId);
+            cmd.Parameters.AddWithValue("@TestTypeId", TestTypeId);
+
+            try
+            {
+                connection.Open();
+                object result = cmd.ExecuteScalar();
+              
+                if (result != null && byte.TryParse(result.ToString(), out byte Trials))
+                {
+                    TotalTrialsPerTest = Trials;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw; // hanlde it later
+            }
+            finally { connection.Close(); }
+
+            return TotalTrialsPerTest;
+        }
+
+        public static bool isThereAnActiveScheduledTest(int LocalDrivingLicenseApplicationId, int TestTypeId)
+        {
+            bool isThereActiveScheduledTest = false;
+
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString);
+            string query = @"SELECT TOP 1 Found = 1 FROM LocalDrivingLicenseApplications
+                            INNER JOIN TestAppointments 
+                            ON LocalDrivingLicenseApplications.LocalDrivingLicenseApplicationId = TestAppointments.LocalDrivingLicenseApplicationId
+                            INNER JOIN Tests
+                            ON TestAppointments.TestAppointmentId = Tests.TestAppointmentId
+                            WHERE (LocalDrivingLicenseApplications.LocalDrivingLicenseApplicationId = @LocalDrivingLicenseApplicationId)
+                            AND (TestAppointments.TestTypeId = @TestTypeId)
+                            ORDER BY TestAppointments.TestAppointmentId DESC";
+
+            SqlCommand cmd = new SqlCommand(query, connection);
+            cmd.Parameters.AddWithValue("@LocalDrivingLicenseApplicationId", LocalDrivingLicenseApplicationId);
+            cmd.Parameters.AddWithValue("@TestTypeId", TestTypeId);
+
+            try
+            {
+                connection.Open();
+                object result = cmd.ExecuteScalar();
+                
+                if (result != null)
+                {
+                    isThereActiveScheduledTest = true;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw; // hanlde it later
+            }
+            finally { connection.Close(); }
+
+            return isThereActiveScheduledTest;
+        }
 
     }
 }
