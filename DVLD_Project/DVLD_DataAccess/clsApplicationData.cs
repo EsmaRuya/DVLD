@@ -44,6 +44,10 @@ namespace DVLD_DataAccess
             DataTable dt = new DataTable();
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString);
+           /* 
+             string query = @"SELECT * FROM ApplicationsList_View
+                              ORDER BY ApplicationDate DESC";
+            */
             string query = @"SELECT * FROM Applications";
 
             SqlCommand cmd = new SqlCommand(query, connection);
@@ -82,11 +86,6 @@ namespace DVLD_DataAccess
 
             SqlCommand cmd = new SqlCommand(query, connection);
             cmd.Parameters.AddWithValue("@ApplicationId", ApplicationId);
-            cmd.Parameters.AddWithValue("@ApplicationPersonId", ApplicationPersonId);
-            cmd.Parameters.AddWithValue("@ApplicationTypeId", ApplicationTypeId);
-            cmd.Parameters.AddWithValue("@ApplicationStatus", ApplicationStatus);
-            cmd.Parameters.AddWithValue("@PaidFees", PaidFees);
-            cmd.Parameters.AddWithValue("@CreatedByUserId", CreatedByUserId);
 
             try
             {
@@ -102,7 +101,7 @@ namespace DVLD_DataAccess
                     ApplicationTypeId = (int)reader["ApplicationTypeId"];
                     ApplicationStatus = (byte)reader["ApplicationStatus"];
                     LastStatusDate = (DateTime)reader["LastStatusDate"];
-                    PaidFees = (float)reader["PaidFees"];
+                    PaidFees = Convert.ToSingle(reader["PaidFees"]); // f
                     CreatedByUserId = (int)reader["CreatedByUserId"];
                 }
                 else
@@ -122,7 +121,7 @@ namespace DVLD_DataAccess
             return isFound;
         }
       
-        public static int AddNewApplication(int ApplicationId, int ApplicationPersonId, DateTime ApplicationDate, int ApplicationTypeId,  byte ApplicationStatus,  DateTime LastStatusDate, float PaidFees, int CreatedByUserId )
+        public static int AddNewApplication(int ApplicationPersonId, DateTime ApplicationDate, int ApplicationTypeId,  byte ApplicationStatus,  DateTime LastStatusDate, float PaidFees, int CreatedByUserId )
         {
             int AppID = -1;
 
@@ -137,10 +136,11 @@ namespace DVLD_DataAccess
                             SELECT SCOPE_IDENTITY();";
 
             SqlCommand cmd = new SqlCommand(query, connection);
-            cmd.Parameters.AddWithValue("@ApplicationId", ApplicationId);
             cmd.Parameters.AddWithValue("@ApplicationPersonId", ApplicationPersonId);
+            cmd.Parameters.AddWithValue("@ApplicationDate", ApplicationDate);
             cmd.Parameters.AddWithValue("@ApplicationTypeId", ApplicationTypeId);
             cmd.Parameters.AddWithValue("@ApplicationStatus", ApplicationStatus);
+            cmd.Parameters.AddWithValue("@LastStatusDate", LastStatusDate);
             cmd.Parameters.AddWithValue("@PaidFees", PaidFees);
             cmd.Parameters.AddWithValue("@CreatedByUserId", CreatedByUserId);
 
@@ -186,8 +186,10 @@ namespace DVLD_DataAccess
             SqlCommand cmd = new SqlCommand(query, connection);
             cmd.Parameters.AddWithValue("@ApplicationId", ApplicationId);
             cmd.Parameters.AddWithValue("@ApplicationPersonId", ApplicationPersonId);
+            cmd.Parameters.AddWithValue("@ApplicationDate", ApplicationDate);
             cmd.Parameters.AddWithValue("@ApplicationTypeId", ApplicationTypeId);
             cmd.Parameters.AddWithValue("@ApplicationStatus", ApplicationStatus);
+            cmd.Parameters.AddWithValue("@LastStatusDate", LastStatusDate);
             cmd.Parameters.AddWithValue("@PaidFees", PaidFees);
             cmd.Parameters.AddWithValue("@CreatedByUserId", CreatedByUserId);
 
