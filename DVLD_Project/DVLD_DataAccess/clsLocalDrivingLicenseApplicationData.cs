@@ -238,7 +238,7 @@ namespace DVLD_DataAccess
                 object res = cmd.ExecuteScalar();
                 if(res != null && bool.TryParse(res.ToString(), out bool resl))
                 {
-                    result = true;
+                    result = resl;
                 }
             }
             catch (Exception ex) 
@@ -291,14 +291,13 @@ namespace DVLD_DataAccess
             byte TotalTrialsPerTest = 0;
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString);
-            string query = @"SELECT TotalTrialsPerTest FROM LocalDrivingLicenseApplications
+            string query = @"SELECT TotalTrialsPerTest = COUNT(TestId) FROM LocalDrivingLicenseApplications
                             INNER JOIN TestAppointments 
                             ON LocalDrivingLicenseApplications.LocalDrivingLicenseApplicationId = TestAppointments.LocalDrivingLicenseApplicationId
                             INNER JOIN Tests
                             ON TestAppointments.TestAppointmentId = Tests.TestAppointmentId
                             WHERE (LocalDrivingLicenseApplications.LocalDrivingLicenseApplicationId = @LocalDrivingLicenseApplicationId)
-                            AND (TestAppointments.TestTypeId = @TestTypeId)
-                            ORDER BY TestAppointments.TestAppointmentId DESC";
+                            AND (TestAppointments.TestTypeId = @TestTypeId)";
 
             SqlCommand cmd = new SqlCommand(query, connection);
             cmd.Parameters.AddWithValue("@LocalDrivingLicenseApplicationId", LocalDrivingLicenseApplicationId);
@@ -330,11 +329,10 @@ namespace DVLD_DataAccess
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString);
             string query = @"SELECT TOP 1 Found = 1 FROM LocalDrivingLicenseApplications
                             INNER JOIN TestAppointments 
-                            ON LocalDrivingLicenseApplications.LocalDrivingLicenseApplicationId = TestAppointments.LocalDrivingLicenseApplicationId
-                            INNER JOIN Tests
-                            ON TestAppointments.TestAppointmentId = Tests.TestAppointmentId
+                            ON LocalDrivingLicenseApplications.LocalDrivingLicenseApplicationId = TestAppointments.LocalDrivingLicenseApplicationId                       
                             WHERE (LocalDrivingLicenseApplications.LocalDrivingLicenseApplicationId = @LocalDrivingLicenseApplicationId)
                             AND (TestAppointments.TestTypeId = @TestTypeId)
+                            AND isLocked = 0
                             ORDER BY TestAppointments.TestAppointmentId DESC";
 
             SqlCommand cmd = new SqlCommand(query, connection);
