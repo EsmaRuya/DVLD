@@ -73,7 +73,7 @@
 
 --CREATE TABLE Applications (
 --    ApplicationId INT IDENTITY(1,1) PRIMARY KEY,
---    ApplicationPersonId INT NOT NULL,
+--    ApplicantPersonID INT NOT NULL,
 --	CONSTRAINT FK_Applications_PersonId
 --        FOREIGN KEY (ApplicationPersonId) REFERENCES People(PersonId),
 --	ApplicationDate DateTime NOT NULL,
