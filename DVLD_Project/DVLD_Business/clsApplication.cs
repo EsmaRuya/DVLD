@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Runtime.CompilerServices;
 using DVLD_DataAccess;
 
 namespace DVLD_Business
@@ -22,8 +21,12 @@ namespace DVLD_Business
         public enModde Mode = enModde.AddNew;  
 
         public int ApplicationID { set; get; }
-        public int ApplicationPersonID { set; get; }
-        public string ApplicationFullName { get { return clsPerson.Find(ApplicationPersonID).FullName; } }
+        public int ApplicantPersonID { set; get; }
+        public  clsPerson PersonInfo { set; get; }
+        public string ApplicationFullName
+        { 
+            get { return clsPerson.Find(ApplicantPersonID).FullName; }
+        }
         public DateTime ApplicationDate { set; get; }
         public int ApplicationTypeID { set; get; }
         public clsApplicationType ApplicationTypeInfo;
@@ -54,7 +57,7 @@ namespace DVLD_Business
         public clsApplication()
         {
             this.ApplicationID = -1;
-            this.ApplicationPersonID = -1;
+            this.ApplicantPersonID = -1;
             this.ApplicationDate = DateTime.Now;
             this.ApplicationTypeID = -1;
             this.ApplicationStatus = enApplicationStatus.New;
@@ -64,10 +67,11 @@ namespace DVLD_Business
 
             Mode = enModde.AddNew;
         }
-        private clsApplication(int ApplicationID, int ApplicationPersonID, DateTime ApplicationDate, int ApplicationTypeID, enApplicationStatus ApplicationStatus, DateTime LastStatusDate, float PaidFees, int CreatedByUserID)
+        private clsApplication(int ApplicationID, int ApplicantPersonID, DateTime ApplicationDate, int ApplicationTypeID, enApplicationStatus ApplicationStatus, DateTime LastStatusDate, float PaidFees, int CreatedByUserID)
         {
             this.ApplicationID = ApplicationID;
-            this.ApplicationPersonID = ApplicationPersonID;
+            this.ApplicantPersonID = ApplicantPersonID;
+            this.PersonInfo = clsPerson.Find(ApplicantPersonID);
             this.ApplicationDate = ApplicationDate;
             this.ApplicationTypeID = ApplicationTypeID;
             this.ApplicationTypeInfo = clsApplicationType.Find(ApplicationTypeID);
@@ -83,13 +87,13 @@ namespace DVLD_Business
 
         private bool _AddNewApplication()
         {
-            ApplicationID = clsApplicationData.AddNewApplication(ApplicationPersonID, ApplicationDate, ApplicationTypeID, (byte)ApplicationStatus, LastStatusDate, PaidFees, CreatedByUserID);
+            ApplicationID = clsApplicationData.AddNewApplication(ApplicantPersonID, ApplicationDate, ApplicationTypeID, (byte)ApplicationStatus, LastStatusDate, PaidFees, CreatedByUserID);
 
             return (ApplicationID != -1);
         }
         private bool _UpdateApplication()
         {
-            return clsApplicationData.UpdateApplication(ApplicationID, ApplicationPersonID, ApplicationDate, ApplicationTypeID, (byte)ApplicationStatus, LastStatusDate, PaidFees, CreatedByUserID);
+            return clsApplicationData.UpdateApplication(ApplicationID, ApplicantPersonID, ApplicationDate, ApplicationTypeID, (byte)ApplicationStatus, LastStatusDate, PaidFees, CreatedByUserID);
         }
 
         public bool Save()
@@ -111,7 +115,7 @@ namespace DVLD_Business
 
         public static clsApplication FindBaseApplication(int ApplicationID)
         {
-            int ApplicationPersonID = -1;
+            int ApplicantPersonID = -1;
             DateTime ApplicationDate = DateTime.Now;
             int ApplicationTypeID = -1;
             byte ApplicationStatus = 1;
@@ -119,10 +123,10 @@ namespace DVLD_Business
             float PaidFees = 0;
             int CreatedByUserID = -1;
 
-            bool isFound = clsApplicationData.GetApplicationInfoByID(ApplicationID, ref ApplicationPersonID, ref ApplicationDate, ref ApplicationTypeID, ref ApplicationStatus, ref LastStatusDate, ref PaidFees, ref CreatedByUserID);
+            bool isFound = clsApplicationData.GetApplicationInfoByID(ApplicationID, ref ApplicantPersonID, ref ApplicationDate, ref ApplicationTypeID, ref ApplicationStatus, ref LastStatusDate, ref PaidFees, ref CreatedByUserID);
 
             if (isFound)
-                return new clsApplication(ApplicationID, ApplicationPersonID, ApplicationDate, ApplicationTypeID, (enApplicationStatus)ApplicationStatus, LastStatusDate, PaidFees, CreatedByUserID);
+                return new clsApplication(ApplicationID, ApplicantPersonID, ApplicationDate, ApplicationTypeID, (enApplicationStatus)ApplicationStatus, LastStatusDate, PaidFees, CreatedByUserID);
 
             else return null;
         }
@@ -154,7 +158,7 @@ namespace DVLD_Business
 
         public bool DoesPersonHasActiveApplication(int ApplicationTypeID)
         {
-            return DoesPersonHasActiveApplication(this.ApplicationPersonID, ApplicationTypeID);
+            return DoesPersonHasActiveApplication(this.ApplicantPersonID, ApplicationTypeID);
         }
 
         public static int GetActiveApplicationID(int PersonID, clsApplication.enApplicationTypes ApplicationTypeID)
@@ -164,7 +168,7 @@ namespace DVLD_Business
 
         public int GetActiveApplicationID(clsApplication.enApplicationTypes ApplicationTypeID)
         {
-            return GetActiveApplicationID(this.ApplicationPersonID, ApplicationTypeID);
+            return GetActiveApplicationID(this.ApplicantPersonID, ApplicationTypeID);
         }
 
         public static int GetActiveApplicationIDForLicenseClass(int PersonID, clsApplication.enApplicationTypes ApplicationTypeID, int LicenseClassID)

@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Data;
 using System.Data.SqlClient;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace DVLD_DataAccess
 {
@@ -76,7 +75,7 @@ namespace DVLD_DataAccess
             return dt;
         }
 
-        public static bool GetApplicationInfoByID(int ApplicationId,ref int ApplicationPersonId, ref DateTime ApplicationDate, ref int ApplicationTypeId, ref byte ApplicationStatus, ref DateTime LastStatusDate, ref float PaidFees, ref int CreatedByUserId )
+        public static bool GetApplicationInfoByID(int ApplicationId,ref int ApplicantPersonID, ref DateTime ApplicationDate, ref int ApplicationTypeId, ref byte ApplicationStatus, ref DateTime LastStatusDate, ref float PaidFees, ref int CreatedByUserId )
         {
             bool isFound = false;
 
@@ -96,7 +95,7 @@ namespace DVLD_DataAccess
                 {
                     isFound = true;
 
-                    ApplicationPersonId = (int)reader["ApplicationPersonId"];
+                    ApplicantPersonID = (int)reader["ApplicantPersonID"];
                     ApplicationDate = (DateTime)reader["ApplicationDate"];
                     ApplicationTypeId = (int)reader["ApplicationTypeId"];
                     ApplicationStatus = (byte)reader["ApplicationStatus"];
@@ -121,22 +120,22 @@ namespace DVLD_DataAccess
             return isFound;
         }
       
-        public static int AddNewApplication(int ApplicationPersonId, DateTime ApplicationDate, int ApplicationTypeId,  byte ApplicationStatus,  DateTime LastStatusDate, float PaidFees, int CreatedByUserId )
+        public static int AddNewApplication(int ApplicantPersonID, DateTime ApplicationDate, int ApplicationTypeId,  byte ApplicationStatus,  DateTime LastStatusDate, float PaidFees, int CreatedByUserId )
         {
             int AppID = -1;
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString);
             string query = @"INSERT INTO Applications
-                             (ApplicationPersonId, ApplicationDate,
+                             (ApplicantPersonID, ApplicationDate,
                              ApplicationTypeId, ApplicationStatus,
                              LastStatusDate, PaidFees, CreatedByUserId)
-                             VALUES (@ApplicationPersonId, @ApplicationDate,
+                             VALUES (@ApplicantPersonID, @ApplicationDate,
                              @ApplicationTypeId, @ApplicationStatus,
                              @LastStatusDate, @PaidFees, @CreatedByUserId);
                             SELECT SCOPE_IDENTITY();";
 
             SqlCommand cmd = new SqlCommand(query, connection);
-            cmd.Parameters.AddWithValue("@ApplicationPersonId", ApplicationPersonId);
+            cmd.Parameters.AddWithValue("@ApplicantPersonID", ApplicantPersonID);
             cmd.Parameters.AddWithValue("@ApplicationDate", ApplicationDate);
             cmd.Parameters.AddWithValue("@ApplicationTypeId", ApplicationTypeId);
             cmd.Parameters.AddWithValue("@ApplicationStatus", ApplicationStatus);
@@ -168,13 +167,13 @@ namespace DVLD_DataAccess
             return AppID;
         }
       
-        public static bool UpdateApplication(int ApplicationId, int ApplicationPersonId, DateTime ApplicationDate, int ApplicationTypeId,  byte ApplicationStatus,  DateTime LastStatusDate, float PaidFees, int CreatedByUserId )
+        public static bool UpdateApplication(int ApplicationId, int ApplicantPersonID, DateTime ApplicationDate, int ApplicationTypeId,  byte ApplicationStatus,  DateTime LastStatusDate, float PaidFees, int CreatedByUserId )
         {
             int rowsAffected = 0;
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString);
             string query = @"UPDATE Applications
-                             SET ApplicationPersonId = @ApplicationPersonId, 
+                             SET ApplicantPersonID = @ApplicantPersonID, 
                                  ApplicationDate = @ApplicationDate,
                                  ApplicationTypeId = @ApplicationTypeId, 
                                  ApplicationStatus = @ApplicationStatus,
@@ -185,7 +184,7 @@ namespace DVLD_DataAccess
 
             SqlCommand cmd = new SqlCommand(query, connection);
             cmd.Parameters.AddWithValue("@ApplicationId", ApplicationId);
-            cmd.Parameters.AddWithValue("@ApplicationPersonId", ApplicationPersonId);
+            cmd.Parameters.AddWithValue("@ApplicantPersonID", ApplicantPersonID);
             cmd.Parameters.AddWithValue("@ApplicationDate", ApplicationDate);
             cmd.Parameters.AddWithValue("@ApplicationTypeId", ApplicationTypeId);
             cmd.Parameters.AddWithValue("@ApplicationStatus", ApplicationStatus);
@@ -240,18 +239,18 @@ namespace DVLD_DataAccess
             return (rowsAffected > 0);
         }
 
-        public static int GetActiveApplicationID(int ApplicationPersonId, int ApplicationTypeId)
+        public static int GetActiveApplicationID(int ApplicantPersonID, int ApplicationTypeId)
         {
             int ActiveApplicationID = -1;
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString);
             string query = @"SELECT ActiveApplicationID=ApplicationID FROM Applications
-                            WHERE ApplicationPersonId = @ApplicationPersonId 
+                            WHERE ApplicantPersonID = @ApplicantPersonID 
                             AND ApplicationTypeId = @ApplicationTypeId
                             AND ApplicationStatus = 1";
 
             SqlCommand cmd = new SqlCommand(query, connection);
-            cmd.Parameters.AddWithValue("@ApplicationPersonId", ApplicationPersonId);
+            cmd.Parameters.AddWithValue("@ApplicantPersonID", ApplicantPersonID);
             cmd.Parameters.AddWithValue("@ApplicationTypeId", ApplicationTypeId);
 
             try
@@ -277,12 +276,12 @@ namespace DVLD_DataAccess
             return ActiveApplicationID;
         }
 
-        public static bool DoesPersonHaveActiveApplication(int ApplicationPersonId, int ApplicationTypeId)
+        public static bool DoesPersonHaveActiveApplication(int ApplicantPersonID, int ApplicationTypeId)
         {
-            return (GetActiveApplicationID(ApplicationPersonId, ApplicationTypeId) != -1);
+            return (GetActiveApplicationID(ApplicantPersonID, ApplicationTypeId) != -1);
         }
 
-        public static int GetActiveApplicationIDforLicenseClass(int ApplicationPersonId, int ApplicationTypeId, int LicenseClassId)
+        public static int GetActiveApplicationIDforLicenseClass(int ApplicantPersonID, int ApplicationTypeId, int LicenseClassId)
         {
             int ActiveApplicationID = -1;
 
@@ -291,13 +290,13 @@ namespace DVLD_DataAccess
                              FROM Applications
                             INNER JOIN LocalDrivingLicenseApplications
                             ON Applications.ApplicationId = LocalDrivingLicenseApplications.ApplicationId
-                            WHERE ApplicationPersonId = @ApplicationPersonId
+                            WHERE Applications.ApplicantPersonID = @ApplicantPersonID
                             AND ApplicationTypeId = @ApplicationTypeId
                             AND LocalDrivingLicenseApplications.LicenseClassId = @LicenseClassId
                             AND ApplicationStatus = 1";
 
             SqlCommand cmd = new SqlCommand(query, connection);
-            cmd.Parameters.AddWithValue("@ApplicationPersonId", ApplicationPersonId);
+            cmd.Parameters.AddWithValue("@ApplicantPersonID", ApplicantPersonID);
             cmd.Parameters.AddWithValue("@ApplicationTypeId", ApplicationTypeId);
             cmd.Parameters.AddWithValue("@LicenseClassId", LicenseClassId);
 
