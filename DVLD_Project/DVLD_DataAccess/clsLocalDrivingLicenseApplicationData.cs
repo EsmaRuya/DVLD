@@ -89,8 +89,9 @@ namespace DVLD_DataAccess
             DataTable dt = new DataTable(); 
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString);
-           string query = @"SELECT * FROM LocalDrivingLicenseApplications";
-           // string query = @"SELECT * FROM LocalDrivingLicenseApplications_View";
+        //   string query = @"SELECT * FROM LocalDrivingLicenseApplications";
+            string query = @"SELECT * FROM LocalDrivingLicenseApplications_View 
+                             ORDER BY ApplicationDate DESC";
 
             SqlCommand cmd = new SqlCommand(query, connection);
 
