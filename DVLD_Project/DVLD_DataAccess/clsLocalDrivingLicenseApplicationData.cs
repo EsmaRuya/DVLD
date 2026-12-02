@@ -287,7 +287,7 @@ namespace DVLD_DataAccess
             return isFound;
         }
 
-        public static byte TotalTrialPerTest(int LocalDrivingLicenseApplicationId, int TestTypeId)
+        public static byte TotalTrialsPerTest(int LocalDrivingLicenseApplicationId, int TestTypeId)
         {
             byte TotalTrialsPerTest = 0;
 
