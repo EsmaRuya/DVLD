@@ -1,17 +1,102 @@
-﻿using System;
+﻿using DVLD.Global_Classes;
+using DVLD_Business;
+using System;
+using System.Data;
 
 namespace DVLD.Applications.Local_Driving_License
 {
     public partial class frmAddUpdateLocalDrivingLicenseApplications : Form
     {
+        public enum enMode { AddNew = 0, Update = 1 };
+        private enMode _Mode;
+        private int _LocalDrivingLicenseApplicationID = -1;
+        private clsLocalDrivingLicenseApplication _LocalDrivingLicenseApplication;
+
         public frmAddUpdateLocalDrivingLicenseApplications()
         {
             InitializeComponent();
+            _Mode = enMode.AddNew;
+        }
+        public frmAddUpdateLocalDrivingLicenseApplications(int LocalDrivingLicenseApplicationID)
+        {
+            InitializeComponent();
+
+            _Mode = enMode.Update;
+            _LocalDrivingLicenseApplicationID = LocalDrivingLicenseApplicationID;
+        }
+
+        private void _FillLicenseClassessInComboBox()
+        {
+            DataTable dt = clsLicenseClass.GetAllLicenseClasses();
+            foreach (DataRow row in dt.Rows)
+            {
+                cbLicenseClass.Items.Add(row["ClassName"]);
+            }
+        }
+
+        private void _RestDefualtValues()
+        {
+            _FillLicenseClassessInComboBox();
+
+            if(_Mode == enMode.AddNew )
+            {
+                lblTitle.Text = "Add New Local Driving License Application"; 
+                _LocalDrivingLicenseApplication = new clsLocalDrivingLicenseApplication();
+                tpApplicationInfo.Enabled = false;
+                cbLicenseClass.SelectedIndex = 2;
+                lblAppFees.Text = clsApplicationType.Find((int)clsApplication.enApplicationTypes.NewDrivingLicense).ApplicationFees.ToString();
+                lblAppDate.Text = DateTime.Now.ToShortDateString();
+                lblCreatedBy.Text = clsGlobal.CurrentUser.UserName;
+              //  btnSave.Enabled = false;
+            }
+            else
+            {
+                lblTitle.Text = "";
+                tpApplicationInfo.Enabled = true;
+                btnSave.Enabled = true;
+            }
+        }
+
+        private void _LoadData()
+        {
+
         }
 
         private void frmAddUpdateLocalDrivingLicenseApplications_Resize(object sender, EventArgs e)
         {
             this.Size = new Size(951, 749);
+        }
+
+        private void frmAddUpdateLocalDrivingLicenseApplications_Load(object sender, EventArgs e)
+        {
+            _RestDefualtValues();
+            if (_Mode == enMode.Update)
+                _LoadData();
+        }
+
+        private void btnNext_Click(object sender, EventArgs e)
+        {
+            if (_Mode == enMode.Update || ctrlPersonCardWithFilter.PersonID != -1)
+            {
+                btnSave.Enabled = true;
+                tpApplicationInfo.Enabled = true;
+                tabControl.SelectedTab = tabControl.TabPages["tpApplicationInfo"];
+                return;
+            }
+            else
+            {
+                MessageBox.Show("Please select a person", "Select a person", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }
