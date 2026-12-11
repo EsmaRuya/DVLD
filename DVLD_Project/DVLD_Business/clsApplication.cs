@@ -8,13 +8,14 @@ namespace DVLD_Business
         public enum enModde {  AddNew = 0,  Update = 1 };
         public enum enApplicationTypes
         {
-            NewDrivingLicense = 1,
-            NewInternationalDrivingLicense = 2,
-            RenewDrivingLicense = 3,
-            ReplaceLostDrivingLicense = 4,
-            ReplaceDamagedDrivingLicense = 5,
-            ReleaseDetainedDrivingLicense = 6,
-            RetakeTest = 7
+            // Values match the ApplicationTypeId values in the database.
+            NewDrivingLicense = 11,
+            RenewDrivingLicense = 12, 
+            ReplaceLostDrivingLicense = 13,
+            ReplaceDamagedDrivingLicense = 14,
+            ReleaseDetainedDrivingLicense = 15,
+            NewInternationalDrivingLicense = 16,
+            RetakeTest = 17
         };
         public enum enApplicationStatus { New = 1, Cancelled = 2, Completed = 3};
 
