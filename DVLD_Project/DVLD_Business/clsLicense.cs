@@ -2,7 +2,9 @@
 
 namespace DVLD_Business
 {
-    internal class clsLicense
+    public class clsLicense
     {
+
+
     }
 }

@@ -1,4 +1,5 @@
 ﻿using DVLD.Global_Classes;
+using DVLD.People.Controls;
 using DVLD_Business;
 using System;
 using System.Data;
@@ -10,6 +11,7 @@ namespace DVLD.Applications.Local_Driving_License
         public enum enMode { AddNew = 0, Update = 1 };
         private enMode _Mode;
         private int _LocalDrivingLicenseApplicationID = -1;
+        private int _SelectedPersonID = -1;
         private clsLocalDrivingLicenseApplication _LocalDrivingLicenseApplication;
 
         public frmAddUpdateLocalDrivingLicenseApplications()
@@ -33,7 +35,7 @@ namespace DVLD.Applications.Local_Driving_License
                 cbLicenseClass.Items.Add(row["ClassName"]);
             }
         }
-
+  
         private void _RestDefualtValues()
         {
             _FillLicenseClassessInComboBox();
@@ -47,11 +49,12 @@ namespace DVLD.Applications.Local_Driving_License
                 lblAppFees.Text = clsApplicationType.Find((int)clsApplication.enApplicationTypes.NewDrivingLicense).ApplicationFees.ToString();
                 lblAppDate.Text = DateTime.Now.ToShortDateString();
                 lblCreatedBy.Text = clsGlobal.CurrentUser.UserName;
+                ctrlPersonCardWithFilter.FilterFocus();
               //  btnSave.Enabled = false;
             }
             else
             {
-                lblTitle.Text = "";
+                lblTitle.Text = "Update Local Driving License Application";
                 tpApplicationInfo.Enabled = true;
                 btnSave.Enabled = true;
             }
@@ -59,7 +62,29 @@ namespace DVLD.Applications.Local_Driving_License
 
         private void _LoadData()
         {
+            ctrlPersonCardWithFilter.FilterEnabled = false;
+            _LocalDrivingLicenseApplication = clsLocalDrivingLicenseApplication.FindByLocalDrivingApplicationLicenseID(_LocalDrivingLicenseApplicationID);
 
+            if(_LocalDrivingLicenseApplication == null)
+            {
+                MessageBox.Show($"No Application with ID = {_LocalDrivingLicenseApplication} is found", "Application Not Found!", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                this.Close();
+                return;
+            }
+
+            ctrlPersonCardWithFilter.LoadPersonInfo(_LocalDrivingLicenseApplication.ApplicantPersonID);
+            lblDLAppID.Text = _LocalDrivingLicenseApplication.LocalDrivingLicenseApplicationID.ToString();
+            lblAppDate.Text = _LocalDrivingLicenseApplication.ApplicationDate.ToShortDateString();
+            cbLicenseClass.SelectedIndex = cbLicenseClass.FindString(clsLicenseClass.Find(_LocalDrivingLicenseApplication.LicenseClassID).ClassName);
+            lblAppFees.Text = _LocalDrivingLicenseApplication.PaidFees.ToString();
+            lblCreatedBy.Text = clsUser.Find(_LocalDrivingLicenseApplication.CreatedByUserID).UserName;
+        }
+
+        private void DataBackEvent(object sender, int PersonID)
+        {
+            // Handle the data received
+            _SelectedPersonID = PersonID;
+            ctrlPersonCardWithFilter.LoadPersonInfo(PersonID);
         }
 
         private void frmAddUpdateLocalDrivingLicenseApplications_Resize(object sender, EventArgs e)
@@ -91,6 +116,29 @@ namespace DVLD.Applications.Local_Driving_License
 
         private void btnSave_Click(object sender, EventArgs e)
         {
+            if(!this.ValidateChildren())
+            {
+                MessageBox.Show("Some fileds are not valide!, put the mouse over the red icon(s) to see the erro", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            int LicenseClassID = clsLicenseClass.Find(cbLicenseClass.Text).LicenseClassID;
+
+            int ActiveApplicationID = clsApplication.GetActiveApplicationIDForLicenseClass(_SelectedPersonID, clsApplication.enApplicationTypes.NewDrivingLicense, LicenseClassID);
+
+            if(ActiveApplicationID != -1)
+            {
+                MessageBox.Show("Choose another License Class, the selected Person Already has an active application for the selected class with ID =" + ActiveApplicationID, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                cbLicenseClass.Focus();
+                return;
+            }
+            
+            // to be continued ... :)
+        }
+
+        private void ctrlPersonCardWithFilter_OnPersonSelected(int obj)
+        {
+            _SelectedPersonID = obj;
 
         }
 

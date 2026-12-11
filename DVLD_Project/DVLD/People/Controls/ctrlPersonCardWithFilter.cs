@@ -81,6 +81,11 @@ namespace DVLD.People.Controls
             _FindNow();
         }
 
+        public void FilterFocus()
+        {
+            txtFilterBy.Focus();
+        }
+
         private void txtFilterBy_Validating(object sender, System.ComponentModel.CancelEventArgs e)
         {
             if (string.IsNullOrEmpty(txtFilterBy.Text.Trim()))
