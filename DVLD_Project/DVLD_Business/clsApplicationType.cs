@@ -33,7 +33,7 @@ namespace DVLD_Business
         public static clsApplicationType Find(int AppTypeID)
         {
             string AppTypeName = "";
-            decimal AppTypeFee = -1;
+            float AppTypeFee = -1;
             if (clsApplicationTypeData.GetApplicationTypeByID(AppTypeID, ref AppTypeName, ref AppTypeFee))
                 return new clsApplicationType(AppTypeID, AppTypeName, AppTypeFee);
             else
