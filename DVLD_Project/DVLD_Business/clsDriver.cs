@@ -98,7 +98,14 @@ namespace DVLD_Business
                 return null;
         }
     
-       // Licenses : Local & International (later)
+       public static DataTable GetLicenses(int DriverID)
+        {
+            return clsLicense.GetDriverLicenses(DriverID);
+        }
 
+        public static DataTable GetInternationalLicenses(int DriverID)
+        {
+            return clsInternationalLicense.GetDriverInternationalLicenses(DriverID);
+        }
     }
 }

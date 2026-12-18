@@ -50,7 +50,7 @@ namespace DVLD_Business
             }
         }
         public DateTime LastStatusDate { set; get; }
-        public float  PaidFees { set; get; }
+        public decimal  PaidFees { set; get; }
         public int  CreatedByUserID { set; get; }
 
         public clsUser CreatedByUserInfo;
@@ -68,7 +68,7 @@ namespace DVLD_Business
 
             Mode = enModde.AddNew;
         }
-        private clsApplication(int ApplicationID, int ApplicantPersonID, DateTime ApplicationDate, int ApplicationTypeID, enApplicationStatus ApplicationStatus, DateTime LastStatusDate, float PaidFees, int CreatedByUserID)
+        private clsApplication(int ApplicationID, int ApplicantPersonID, DateTime ApplicationDate, int ApplicationTypeID, enApplicationStatus ApplicationStatus, DateTime LastStatusDate, decimal PaidFees, int CreatedByUserID)
         {
             this.ApplicationID = ApplicationID;
             this.ApplicantPersonID = ApplicantPersonID;
@@ -121,7 +121,7 @@ namespace DVLD_Business
             int ApplicationTypeID = -1;
             byte ApplicationStatus = 1;
             DateTime LastStatusDate = DateTime.Now;
-            float PaidFees = 0;
+            decimal PaidFees = 0;
             int CreatedByUserID = -1;
 
             bool isFound = clsApplicationData.GetApplicationInfoByID(ApplicationID, ref ApplicantPersonID, ref ApplicationDate, ref ApplicationTypeID, ref ApplicationStatus, ref LastStatusDate, ref PaidFees, ref CreatedByUserID);

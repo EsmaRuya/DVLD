@@ -8,8 +8,7 @@ namespace DVLD_Business
     {
         public int ApplicationTypesId { set; get; }
         public string ApplicationTitle { set; get; }
-        public float ApplicationFees { set; get; }
-      //  public decimal ApplicationFees { set; get; }
+        public decimal ApplicationFees { set; get; }
 
         clsApplicationType()
         {
@@ -18,7 +17,7 @@ namespace DVLD_Business
             ApplicationFees = -1;
         }
 
-        clsApplicationType(int ApplicationTypesId, string ApplicationTitle, float ApplicationFees)
+        clsApplicationType(int ApplicationTypesId, string ApplicationTitle, decimal ApplicationFees)
         {
             this.ApplicationTypesId = ApplicationTypesId;
             this.ApplicationTitle = ApplicationTitle;
@@ -33,7 +32,7 @@ namespace DVLD_Business
         public static clsApplicationType Find(int AppTypeID)
         {
             string AppTypeName = "";
-            float AppTypeFee = -1;
+            decimal AppTypeFee = -1;
             if (clsApplicationTypeData.GetApplicationTypeByID(AppTypeID, ref AppTypeName, ref AppTypeFee))
                 return new clsApplicationType(AppTypeID, AppTypeName, AppTypeFee);
             else

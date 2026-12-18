@@ -12,7 +12,7 @@ namespace DVLD_Business
         public int DetainedID { get; set; }
         public int LicenseID { get; set; }
         public DateTime DetainedDate { get; set; }
-        public float FineFees { get; set; }
+        public decimal FineFees { get; set; }
         public int CreatedByUserID { get; set; }
         public clsUser CreatedByUserInfo { get; set; }
         public bool isReleased { get; set; }
@@ -35,7 +35,7 @@ namespace DVLD_Business
 
             Mode = enMode.AddNew;
         }
-        public clsDetainedLicense(int DetainedID, int LicenseID, DateTime DetainedDate, float FineFees, int CreatedByUserID, bool isReleased, DateTime ReleasedDate, int ReleasedByUserID, int ReleaseApplicationID)
+        public clsDetainedLicense(int DetainedID, int LicenseID, DateTime DetainedDate, decimal FineFees, int CreatedByUserID, bool isReleased, DateTime ReleasedDate, int ReleasedByUserID, int ReleaseApplicationID)
         {
             this.DetainedID = DetainedID;
             this.LicenseID = LicenseID;
@@ -83,7 +83,7 @@ namespace DVLD_Business
         public static clsDetainedLicense Find(int DetainedID)
         {
             int LicenseID = -1, CreatedByUserID = -1, ReleasedByUserID = -1, ReleaseApplicationID = -1;
-            float FineFees = 0;
+            decimal FineFees = 0;
             bool isReleased = false;
             DateTime DetainedDate = DateTime.Now, ReleasedDate = DateTime.MaxValue;
 
@@ -98,7 +98,7 @@ namespace DVLD_Business
         public static clsDetainedLicense FindByLicenseID(int LicenseID)
         {
             int DetainedID = -1, CreatedByUserID = -1, ReleasedByUserID = -1, ReleaseApplicationID = -1;
-            float FineFees = 0;
+            decimal FineFees = 0;
             bool isReleased = false;
             DateTime DetainedDate = DateTime.Now, ReleasedDate = DateTime.MaxValue;
 

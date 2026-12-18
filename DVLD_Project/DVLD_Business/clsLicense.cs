@@ -20,7 +20,7 @@ namespace DVLD_Business
         public DateTime IssueDate { get; set; }
         public DateTime ExpiredDate { get; set; }
         public string Notes { get; set; }
-        public float PaidFess { get; set; }
+        public decimal PaidFess { get; set; }
         public bool isActive { get; set; }
         public enIssueReason IssueReason { get; set; }
         public string IssueReasonText
@@ -50,7 +50,7 @@ namespace DVLD_Business
 
             Mode = enMode.AddNew;
         }
-        public clsLicense(int LicenseID, int ApplicationID, int DriverID, int LicenseClassID, DateTime IssueDate, DateTime ExpiredDate, string Notes, float PaidFess, bool isActive, enIssueReason IssueReason, int CreatedByUserID)
+        public clsLicense(int LicenseID, int ApplicationID, int DriverID, int LicenseClassID, DateTime IssueDate, DateTime ExpiredDate, string Notes, decimal PaidFess, bool isActive, enIssueReason IssueReason, int CreatedByUserID)
         { 
             this.LicenseID = LicenseID;
             this.ApplicationID = ApplicationID;
@@ -111,7 +111,7 @@ namespace DVLD_Business
             int ApplicationID = -1, DriverID = -1, LicenseClassID = -1, CreatedByUserID = -1;
             DateTime IssueDate = DateTime.Now, ExpiredDate = DateTime.Now;
             string Notes = "";
-            float PaidFees = 0;
+            decimal PaidFees = 0;
             bool isActive = true;
             byte IssueReason = 1;
 
@@ -142,13 +142,13 @@ namespace DVLD_Business
         {
             return clsLicenseData.DeactivateLicense(this.LicenseID);
         }
-       public int Detain (float FineFees, int CreatedByUserID)
+       public int Detain (decimal FineFees, int CreatedByUserID)
         {
             clsDetainedLicense DetainedLicense = new clsDetainedLicense();
 
             DetainedLicense.LicenseID = this.LicenseID;
             DetainedLicense.DetainedDate = DateTime.Now;
-            DetainedLicense.FineFees = Convert.ToSingle(FineFees);
+            DetainedLicense.FineFees = Convert.ToDecimal(FineFees);
             DetainedLicense.CreatedByUserID = CreatedByUserID;
 
             if (DetainedLicense.Save())
