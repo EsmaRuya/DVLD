@@ -8,7 +8,8 @@ namespace DVLD_Business
     {
         public int ApplicationTypesId { set; get; }
         public string ApplicationTitle { set; get; }
-        public decimal ApplicationFees { set; get; }
+        public float ApplicationFees { set; get; }
+      //  public decimal ApplicationFees { set; get; }
 
         clsApplicationType()
         {
@@ -17,7 +18,7 @@ namespace DVLD_Business
             ApplicationFees = -1;
         }
 
-        clsApplicationType(int ApplicationTypesId, string ApplicationTitle, decimal ApplicationFees)
+        clsApplicationType(int ApplicationTypesId, string ApplicationTitle, float ApplicationFees)
         {
             this.ApplicationTypesId = ApplicationTypesId;
             this.ApplicationTitle = ApplicationTitle;
@@ -46,19 +47,7 @@ namespace DVLD_Business
 
         public bool Save()
         {
-            //switch(Mode)
-            //{
-            // case enMode.AddNew:
-            // if(_AddNewApplicationType())
-            // {
-            // Mode = enMode.Update;
-            // return true;
-            // }
-            // case enMode.Update:
             return _UpdateApplicationType();
-            //}
-
-         //   return false;
         }
 
     }
