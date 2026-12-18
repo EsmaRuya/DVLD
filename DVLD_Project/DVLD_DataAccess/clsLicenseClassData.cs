@@ -54,7 +54,7 @@ namespace DVLD_DataAccess
                     ClassDescription = (string)reader["ClassDescription"];
                     MinimumAllowedAge = (byte)reader["MinimumAllowedAge"];
                     DefaultValiditingLength = (byte)reader["DefaultValiditingLength"];
-                    ClassFees = Convert.ToDecimal(reader["DefaultValiditingLength"]);
+                    ClassFees = (decimal)reader["DefaultValiditingLength"];
                 }
                 else
                     isFound = false;
@@ -90,7 +90,7 @@ namespace DVLD_DataAccess
                     ClassDescription = (string)reader["ClassDescription"];
                     MinimumAllowedAge = (byte)reader["MinimumAllowedAge"];
                     DefaultValiditingLength = (byte)reader["DefaultValiditingLength"];
-                    ClassFees = Convert.ToDecimal(reader["DefaultValiditingLength"]);
+                    ClassFees = (decimal)reader["DefaultValiditingLength"];
                 }
                 else
                     isFound = false;

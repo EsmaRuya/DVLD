@@ -33,7 +33,7 @@ namespace DVLD_DataAccess
             return dt;
         }
 
-        public static bool GetLicenseInfoByID(int LicenseId, ref int ApplicationId, ref int DriverId, ref int LicenseClassId, ref DateTime IssueDate, ref DateTime ExpiredDate, ref string Notes, ref float PaidFees, ref bool isActive, ref byte IssueReason, ref int CreatedByUserID)
+        public static bool GetLicenseInfoByID(int LicenseId, ref int ApplicationId, ref int DriverId, ref int LicenseClassId, ref DateTime IssueDate, ref DateTime ExpiredDate, ref string Notes, ref decimal PaidFees, ref bool isActive, ref byte IssueReason, ref int CreatedByUserID)
         {
             bool isFound = false;
 
@@ -57,7 +57,7 @@ namespace DVLD_DataAccess
                     LicenseClassId = (int)reader["LicenseClassId"];
                     IssueDate = (DateTime)reader["IssueDate"];
                     ExpiredDate = (DateTime)reader["ExpiredDate"];
-                    PaidFees = Convert.ToSingle(reader["PaidFees"]);
+                    PaidFees = Convert.ToDecimal(reader["PaidFees"]);
                     isActive = (bool)reader["isActive"];
                     IssueReason = (byte)reader["IssueReason"];
                     CreatedByUserID = (int)reader["CreatedByUserID"];
@@ -170,7 +170,7 @@ namespace DVLD_DataAccess
             return (rowsAffected > 0);
         }
 
-        public static int AddNewLicense(int ApplicationId, int DriverId, int LicenseClassId, DateTime IssueDate, DateTime ExpiredDate, string Notes, float PaidFees, bool isActive, byte IssueReason, int CreatedByUserID)
+        public static int AddNewLicense(int ApplicationId, int DriverId, int LicenseClassId, DateTime IssueDate, DateTime ExpiredDate, string Notes, decimal PaidFees, bool isActive, byte IssueReason, int CreatedByUserID)
         {
             int LicenseID = -1;
 
@@ -210,7 +210,7 @@ namespace DVLD_DataAccess
             return LicenseID; 
         }
 
-        public static bool UpdateLicense(int LicenseID, int ApplicationId, int DriverId, int LicenseClassId, DateTime IssueDate, DateTime ExpiredDate, string Notes, float PaidFees, bool isActive, byte IssueReason, int CreatedByUserID)
+        public static bool UpdateLicense(int LicenseID, int ApplicationId, int DriverId, int LicenseClassId, DateTime IssueDate, DateTime ExpiredDate, string Notes, decimal PaidFees, bool isActive, byte IssueReason, int CreatedByUserID)
         {
             int rowsEffected = 0;
 

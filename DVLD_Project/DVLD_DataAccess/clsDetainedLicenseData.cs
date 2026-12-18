@@ -6,7 +6,7 @@ namespace DVLD_DataAccess
 {
     public class clsDetainedLicenseData
     {
-        public static bool GetDetainedLicenseInfoByID(int DetainedId, ref int LicenseId, ref DateTime DetainedDate, ref float FineFees, ref int CreatedByUserId, ref bool isReleased, ref DateTime ReleaseDate, ref int ReleasedByUserId, ref int ReleasedApplicationId)
+        public static bool GetDetainedLicenseInfoByID(int DetainedId, ref int LicenseId, ref DateTime DetainedDate, ref decimal FineFees, ref int CreatedByUserId, ref bool isReleased, ref DateTime ReleaseDate, ref int ReleasedByUserId, ref int ReleasedApplicationId)
         {
             bool isFound = false;
 
@@ -28,7 +28,7 @@ namespace DVLD_DataAccess
 
                     LicenseId = (int)reader["LicenseId"];
                     DetainedDate = (DateTime)reader["DetainedDate"];
-                    FineFees = Convert.ToSingle(reader["FineFees"]);
+                    FineFees = Convert.ToDecimal(reader["FineFees"]);
                     CreatedByUserId = (int)reader["CreatedByUserId"];
                     isReleased = (bool)reader["isReleased"];
                     
@@ -57,7 +57,7 @@ namespace DVLD_DataAccess
             return isFound;
         }
 
-        public static bool GetDetainedLicenseInfoByLicenseID(int LicenseId, ref int DetainedId, ref DateTime DetainedDate, ref float FineFees, ref int CreatedByUserId, ref bool isReleased, ref DateTime ReleaseDate, ref int ReleasedByUserId, ref int ReleasedApplicationId)
+        public static bool GetDetainedLicenseInfoByLicenseID(int LicenseId, ref int DetainedId, ref DateTime DetainedDate, ref decimal FineFees, ref int CreatedByUserId, ref bool isReleased, ref DateTime ReleaseDate, ref int ReleasedByUserId, ref int ReleasedApplicationId)
         {
             bool isFound = false;
 
@@ -79,7 +79,7 @@ namespace DVLD_DataAccess
 
                     DetainedId = (int)reader["DetainedId"];
                     DetainedDate = (DateTime)reader["DetainedDate"];
-                    FineFees = Convert.ToSingle(reader["FineFees"]);
+                    FineFees = Convert.ToDecimal(reader["FineFees"]);
                     CreatedByUserId = (int)reader["CreatedByUserId"];
                     isReleased = (bool)reader["isReleased"];
 
@@ -135,7 +135,7 @@ namespace DVLD_DataAccess
 
             return dt;
         }
-        public static int AddNewDetainedLicense(int LicenseId, DateTime DetainedDate, float FineFees, int CreatedByUserId)
+        public static int AddNewDetainedLicense(int LicenseId, DateTime DetainedDate, decimal FineFees, int CreatedByUserId)
         {
             int DetainedId = -1;
 
@@ -169,7 +169,7 @@ namespace DVLD_DataAccess
             return DetainedId;
         }
 
-        public static bool UpdateDetainedLicense(int DetainedId, int LicenseId, DateTime DetainedDate, float FineFees, int CreatedByUserId)
+        public static bool UpdateDetainedLicense(int DetainedId, int LicenseId, DateTime DetainedDate, decimal FineFees, int CreatedByUserId)
         {
             int rowsAffected = 0;
 

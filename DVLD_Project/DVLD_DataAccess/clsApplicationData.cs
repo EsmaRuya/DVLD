@@ -75,7 +75,7 @@ namespace DVLD_DataAccess
             return dt;
         }
 
-        public static bool GetApplicationInfoByID(int ApplicationId,ref int ApplicantPersonID, ref DateTime ApplicationDate, ref int ApplicationTypeId, ref byte ApplicationStatus, ref DateTime LastStatusDate, ref float PaidFees, ref int CreatedByUserId )
+        public static bool GetApplicationInfoByID(int ApplicationId,ref int ApplicantPersonID, ref DateTime ApplicationDate, ref int ApplicationTypeId, ref byte ApplicationStatus, ref DateTime LastStatusDate, ref decimal PaidFees, ref int CreatedByUserId )
         {
             bool isFound = false;
 
@@ -100,7 +100,7 @@ namespace DVLD_DataAccess
                     ApplicationTypeId = (int)reader["ApplicationTypeId"];
                     ApplicationStatus = (byte)reader["ApplicationStatus"];
                     LastStatusDate = (DateTime)reader["LastStatusDate"];
-                    PaidFees = Convert.ToSingle(reader["PaidFees"]); // f
+                    PaidFees = Convert.ToDecimal(reader["PaidFees"]); 
                     CreatedByUserId = (int)reader["CreatedByUserId"];
                 }
                 else
@@ -120,7 +120,7 @@ namespace DVLD_DataAccess
             return isFound;
         }
       
-        public static int AddNewApplication(int ApplicantPersonID, DateTime ApplicationDate, int ApplicationTypeId,  byte ApplicationStatus,  DateTime LastStatusDate, float PaidFees, int CreatedByUserId )
+        public static int AddNewApplication(int ApplicantPersonID, DateTime ApplicationDate, int ApplicationTypeId,  byte ApplicationStatus,  DateTime LastStatusDate, decimal PaidFees, int CreatedByUserId )
         {
             int AppID = -1;
 
@@ -167,7 +167,7 @@ namespace DVLD_DataAccess
             return AppID;
         }
       
-        public static bool UpdateApplication(int ApplicationId, int ApplicantPersonID, DateTime ApplicationDate, int ApplicationTypeId,  byte ApplicationStatus,  DateTime LastStatusDate, float PaidFees, int CreatedByUserId )
+        public static bool UpdateApplication(int ApplicationId, int ApplicantPersonID, DateTime ApplicationDate, int ApplicationTypeId,  byte ApplicationStatus,  DateTime LastStatusDate, decimal PaidFees, int CreatedByUserId )
         {
             int rowsAffected = 0;
 
