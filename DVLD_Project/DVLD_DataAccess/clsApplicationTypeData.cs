@@ -30,7 +30,7 @@ namespace DVLD_DataAccess
             return dt;
         }
 
-        public static bool GetApplicationTypeByID(int ApplicationTypesId, ref string ApplicationTitle, ref decimal ApplicationFees)
+        public static bool GetApplicationTypeByID(int ApplicationTypesId, ref string ApplicationTitle, ref float ApplicationFees)
         {
             bool isFound = false;
 
@@ -50,7 +50,7 @@ namespace DVLD_DataAccess
                     isFound = true;
 
                     ApplicationTitle = clsMethodHelper.ConvertReaderIntoString(reader,"ApplicationTitle");
-                    ApplicationFees = (decimal)reader["ApplicationFees"];
+                    ApplicationFees = (float)reader["ApplicationFees"];
                 }
                 reader.Close();
             }
@@ -61,7 +61,7 @@ namespace DVLD_DataAccess
             return isFound;
         }
 
-        public static bool UpdateApplicationType(int ApplicationTypesId, string ApplicationTitle, decimal ApplicationFees)
+        public static bool UpdateApplicationType(int ApplicationTypesId, string ApplicationTitle, float ApplicationFees)
         {
             int rowsEffected = 0;
 
