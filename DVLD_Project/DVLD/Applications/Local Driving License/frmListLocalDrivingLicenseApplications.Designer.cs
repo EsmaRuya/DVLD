@@ -47,7 +47,7 @@
             lblTitle.AutoSize = true;
             lblTitle.Font = new Font("Segoe UI", 20F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTitle.ForeColor = SystemColors.ActiveCaption;
-            lblTitle.Location = new Point(143, 144);
+            lblTitle.Location = new Point(290, 144);
             lblTitle.Margin = new Padding(4, 0, 4, 0);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(506, 37);
@@ -111,12 +111,13 @@
             btnClose.FlatStyle = FlatStyle.Flat;
             btnClose.Image = Properties.Resources.Close_32;
             btnClose.ImageAlign = ContentAlignment.MiddleLeft;
-            btnClose.Location = new Point(641, 539);
+            btnClose.Location = new Point(1039, 539);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(135, 35);
             btnClose.TabIndex = 27;
             btnClose.Text = "Close";
             btnClose.UseVisualStyleBackColor = true;
+            btnClose.Click += btnClose_Click;
             // 
             // dgvListLDLapp
             // 
@@ -129,13 +130,13 @@
             dgvListLDLapp.Location = new Point(16, 254);
             dgvListLDLapp.Name = "dgvListLDLapp";
             dgvListLDLapp.ReadOnly = true;
-            dgvListLDLapp.Size = new Size(760, 274);
+            dgvListLDLapp.Size = new Size(1158, 274);
             dgvListLDLapp.TabIndex = 21;
             // 
             // pictureBox1
             // 
             pictureBox1.Image = Properties.Resources.Applications;
-            pictureBox1.Location = new Point(266, 21);
+            pictureBox1.Location = new Point(413, 21);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(261, 121);
             pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
@@ -146,18 +147,19 @@
             // 
             btnAddNewApp.FlatStyle = FlatStyle.Flat;
             btnAddNewApp.Image = Properties.Resources.papers_321;
-            btnAddNewApp.Location = new Point(715, 200);
+            btnAddNewApp.Location = new Point(1113, 210);
             btnAddNewApp.Name = "btnAddNewApp";
             btnAddNewApp.Size = new Size(61, 38);
             btnAddNewApp.TabIndex = 30;
             btnAddNewApp.UseVisualStyleBackColor = true;
+            btnAddNewApp.Click += btnAddNewApp_Click;
             // 
             // frmListLocalDrivingLicenseApplications
             // 
             AutoScaleDimensions = new SizeF(9F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
-            ClientSize = new Size(791, 586);
+            ClientSize = new Size(1186, 586);
             Controls.Add(btnAddNewApp);
             Controls.Add(pictureBox1);
             Controls.Add(txtFilter);
@@ -175,6 +177,7 @@
             Name = "frmListLocalDrivingLicenseApplications";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "List Local Driving License Applications";
+            Load += frmListLocalDrivingLicenseApplications_Load;
             Resize += frmListLocalDrivingLicenseApplications_Resize;
             ((System.ComponentModel.ISupportInitialize)dgvListLDLapp).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
