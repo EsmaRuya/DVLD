@@ -53,38 +53,75 @@ namespace DVLD_Business
         }
 
         private bool _AddNewInternationalLicense() 
-        {  
-            return false;
+        {
+            this.InternationalLicenseID = clsInternationalLicenseData.AddNewInternationalLicense(this.ApplicationID, this.DriverID, this.IssuedUsingLocalLicenseID, this.IssueDate, this.ExpirationDate, this.isActive, this.CreatedByUserID);
+
+            return (this.InternationalLicenseID != -1);
         }
         
         private bool _UpdateInternationalLicense() 
-        {  
-            return false; 
+        {
+            return clsInternationalLicenseData.UpdateInternationalLicense (this.InternationalLicenseID, this.ApplicationID, this.DriverID,  this.IssuedUsingLocalLicenseID,  this.IssueDate,  this.ExpirationDate,  this.isActive, this.CreatedByUserID) ; 
         }
 
         public bool Save() 
-        { 
+        {
+            base.Mode = (clsApplication.enModde)Mode;
+            if(!base.Save())
+                return false;
+
+            switch(Mode)
+            {
+                case enMode.AddNew:
+                    if (_AddNewInternationalLicense())
+                    {
+                        Mode = enMode.Update;
+                        return true;
+                    }
+                    else return false;
+
+                case enMode.Update:
+                    return _UpdateInternationalLicense();
+            }
+
             return false; 
         }
 
         public static clsInternationalLicense Find(int InternationaLicenseID)
         {
-            return null;
+            int ApplicationID = -1, 
+                DriverID = -1, 
+                IssuedUsingLocalLicenseID = -1, 
+                CreatedByUserID = -1;
+
+            DateTime IssueDate = DateTime.Now, 
+                     ExpirationDate = DateTime.Now;
+
+            bool isActive = true;
+
+            if (clsInternationalLicenseData.GetInternationalLicenseInfoByID(InternationaLicenseID, ref ApplicationID, ref DriverID, ref IssuedUsingLocalLicenseID, ref IssueDate, ref ExpirationDate, ref isActive, ref CreatedByUserID))
+            {
+                clsApplication App = clsApplication.FindBaseApplication(ApplicationID);
+
+                return new clsInternationalLicense(App.ApplicationID, App.ApplicantPersonID, App.ApplicationDate, (enApplicationStatus)App.ApplicationStatus, App.LastStatusDate, App.PaidFees, App.CreatedByUserID, InternationaLicenseID, DriverID, IssuedUsingLocalLicenseID, IssueDate, ExpirationDate, isActive);
+            }
+
+            else return null;
         }
 
-        public static DataTable InternationalLicenses()
+        public static DataTable GetInternationalLicenses()
         {
-            return null;
+            return clsInternationalLicenseData.GetAllInternationalLicenses();
         }
 
         public static DataTable GetDriverInternationalLicenses(int DriverID)
         {
-            return null; 
+            return clsInternationalLicenseData.GetDriverInternationalLicenses(DriverID) ; 
         }
 
         public static int GetActiveInternationalLicenseIDByDriverID(int DriverID)
         {
-            return -1; 
+            return clsInternationalLicenseData.GetActiveInternationalLicenseIDByDriverID(DriverID); 
         }
 
     }
