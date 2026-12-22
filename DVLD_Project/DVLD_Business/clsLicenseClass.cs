@@ -9,11 +9,11 @@ namespace DVLD_Business
         public int LicenseClassID {  get; set; }
         public string ClassName { get; set; }
         public string ClassDescription { get; set; }
-        public byte MinimumAllowedAge { get; set; }
-        public byte DefaultValidityLength { get; set; }
+        public int MinimumAllowedAge { get; set; }
+        public int DefaultValidityLength { get; set; }
         public decimal ClassFees { get; set; }
 
-        public clsLicenseClass(int LicenseClassID, string ClassName, string ClassDescription, byte MinimumAllowedAge, byte DefaultValidityLength, decimal ClassFees)
+        public clsLicenseClass(int LicenseClassID, string ClassName, string ClassDescription, int MinimumAllowedAge, int DefaultValidityLength, decimal ClassFees)
         {
             this.LicenseClassID = LicenseClassID;
             this.ClassName = ClassName;
@@ -32,8 +32,8 @@ namespace DVLD_Business
         {
             string ClassName = "";
             string ClassDescription = "";
-            byte MinimumAllowedAge = 18;
-            byte DefaultValidityLength = 10;
+            int MinimumAllowedAge = 18;
+            int DefaultValidityLength = 10;
             decimal ClassFees = 0;
 
             if(clsLicenseClassData.GetLicenseClassInfoByID(LicenseClassID, ref ClassName, ref ClassDescription, ref MinimumAllowedAge, ref DefaultValidityLength, ref ClassFees))
@@ -48,8 +48,8 @@ namespace DVLD_Business
         {
             int LicenseClassID = -1;
             string ClassDescription = "";
-            byte MinimumAllowedAge = 18;
-            byte DefaultValidityLength = 10;
+            int MinimumAllowedAge = 18;
+            int DefaultValidityLength = 10;
             decimal ClassFees = 0;
 
             if(clsLicenseClassData.GetLicenseClassInfoByClassName(ClassName, ref LicenseClassID,  ref ClassDescription, ref MinimumAllowedAge, ref DefaultValidityLength, ref ClassFees))
