@@ -132,8 +132,33 @@ namespace DVLD.Applications.Local_Driving_License
                 cbLicenseClass.Focus();
                 return;
             }
-            
-            // to be continued ... :)
+
+            if (clsLicense.isLicenseExistByPersonID(ctrlPersonCardWithFilter.PersonID, LicenseClassID))
+            {
+                MessageBox.Show("Person already has a license with the same applied driving class, Choose diffrent driving class", "Not allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            _LocalDrivingLicenseApplication.ApplicantPersonID = ctrlPersonCardWithFilter.PersonID;
+            _LocalDrivingLicenseApplication.ApplicationDate = DateTime.Now;
+            _LocalDrivingLicenseApplication.ApplicationTypeID = 11; // in db it's ( new local driving license == 11)
+            _LocalDrivingLicenseApplication.ApplicationStatus = clsApplication.enApplicationStatus.New;
+            _LocalDrivingLicenseApplication.LastStatusDate = DateTime.Now;
+            _LocalDrivingLicenseApplication.PaidFees = Convert.ToDecimal(lblAppFees.Text);
+            _LocalDrivingLicenseApplication.LicenseClassID = LicenseClassID;
+            _LocalDrivingLicenseApplication.CreatedByUserID = clsGlobal.CurrentUser.UserID;
+
+            if(_LocalDrivingLicenseApplication.Save())
+            {
+                lblDLAppID.Text = _LocalDrivingLicenseApplication.LocalDrivingLicenseApplicationID.ToString();
+                _Mode = enMode.Update;
+                lblTitle.Text = "Update Local Driving License Application";
+                MessageBox.Show("Data Saved Successfully", "Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            else
+            {
+                MessageBox.Show("Error! Data is NOT saved successfully", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void ctrlPersonCardWithFilter_OnPersonSelected(int obj)
