@@ -32,7 +32,7 @@ namespace DVLD_DataAccess
             return dt;
         }
 
-        public static bool GetLicenseClassInfoByID(int LicenseClassId, ref string ClassName, ref string ClassDescription, ref byte MinimumAllowedAge, ref byte DefaultValiditingLength, ref decimal ClassFees)
+        public static bool GetLicenseClassInfoByID(int LicenseClassId, ref string ClassName, ref string ClassDescription, ref int MinimumAllowedAge, ref int DefaultValiditingLength, ref decimal ClassFees)
         {
             bool isFound = false;
 
@@ -52,9 +52,9 @@ namespace DVLD_DataAccess
                     isFound = true;
                     ClassName = (string)reader["ClassName"];
                     ClassDescription = (string)reader["ClassDescription"];
-                    MinimumAllowedAge = (byte)reader["MinimumAllowedAge"];
-                    DefaultValiditingLength = (byte)reader["DefaultValiditingLength"];
-                    ClassFees = (decimal)reader["DefaultValiditingLength"];
+                    MinimumAllowedAge = (int)reader["MinimumAllowedAge"];
+                    DefaultValiditingLength = (int)reader["DefaultValiditingLength"];
+                    ClassFees = Convert.ToDecimal(reader["DefaultValiditingLength"]);
                 }
                 else
                     isFound = false;
@@ -67,7 +67,7 @@ namespace DVLD_DataAccess
             return isFound;
         }
 
-        public static bool GetLicenseClassInfoByClassName(string ClassName, ref int LicenseClassId,  ref string ClassDescription, ref byte MinimumAllowedAge, ref byte DefaultValiditingLength, ref decimal ClassFees)
+        public static bool GetLicenseClassInfoByClassName(string ClassName, ref int LicenseClassId,  ref string ClassDescription, ref int MinimumAllowedAge, ref int DefaultValiditingLength, ref decimal ClassFees)
         {
             bool isFound = false;
 
@@ -88,9 +88,9 @@ namespace DVLD_DataAccess
 
                     LicenseClassId = (int)reader["LicenseClassId"];
                     ClassDescription = (string)reader["ClassDescription"];
-                    MinimumAllowedAge = (byte)reader["MinimumAllowedAge"];
-                    DefaultValiditingLength = (byte)reader["DefaultValiditingLength"];
-                    ClassFees = (decimal)reader["DefaultValiditingLength"];
+                    MinimumAllowedAge = (int)reader["MinimumAllowedAge"];
+                    DefaultValiditingLength = (int)reader["DefaultValiditingLength"];
+                    ClassFees = Convert.ToDecimal(reader["DefaultValiditingLength"]);
                 }
                 else
                     isFound = false;
