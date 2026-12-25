@@ -67,7 +67,7 @@ namespace DVLD.Applications.Local_Driving_License
 
             if(_LocalDrivingLicenseApplication == null)
             {
-                MessageBox.Show($"No Application with ID = {_LocalDrivingLicenseApplication} is found", "Application Not Found!", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                MessageBox.Show($"No Application with ID = {_LocalDrivingLicenseApplicationID} is found", "Application Not Found!", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 this.Close();
                 return;
             }
@@ -111,6 +111,7 @@ namespace DVLD.Applications.Local_Driving_License
             else
             {
                 MessageBox.Show("Please select a person", "Select a person", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ctrlPersonCardWithFilter.FilterFocus();
             }
         }
 
@@ -124,9 +125,12 @@ namespace DVLD.Applications.Local_Driving_License
 
             int LicenseClassID = clsLicenseClass.Find(cbLicenseClass.Text).LicenseClassID;
 
-            int ActiveApplicationID = clsApplication.GetActiveApplicationIDForLicenseClass(_SelectedPersonID, clsApplication.enApplicationTypes.NewDrivingLicense, LicenseClassID);
 
-            if(ActiveApplicationID != -1)
+        //   int ActiveApplicationID = clsApplication.GetActiveApplicationIDForLicenseClass(_SelectedPersonID, clsApplication.enApplicationTypes.NewDrivingLicense, LicenseClassID);
+            int ActiveApplicationID = clsApplication.GetActiveApplicationIDForLicenseClass(ctrlPersonCardWithFilter.PersonID, clsApplication.enApplicationTypes.NewDrivingLicense, LicenseClassID);
+
+
+            if (ActiveApplicationID != -1)
             {
                 MessageBox.Show("Choose another License Class, the selected Person Already has an active application for the selected class with ID =" + ActiveApplicationID, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 cbLicenseClass.Focus();
