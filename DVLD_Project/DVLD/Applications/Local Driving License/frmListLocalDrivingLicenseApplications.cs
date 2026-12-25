@@ -19,7 +19,7 @@ namespace DVLD.Applications.Local_Driving_License
             dgvListLDLapp.DataSource = _dtLocalDrivingLicenses;
             lblRecordsCount.Text = dgvListLDLapp.Rows.Count.ToString();
 
-            if(dgvListLDLapp.Rows.Count > 0)
+            if (dgvListLDLapp.Rows.Count > 0)
             {
                 dgvListLDLapp.Columns[0].HeaderText = "AppID";
                 dgvListLDLapp.Columns[0].Width = 80;
@@ -66,5 +66,11 @@ namespace DVLD.Applications.Local_Driving_License
             this.Close();
         }
 
+        private void showApplicationDetailsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmLocalDrivingLicenseApplicationInfo frm = new frmLocalDrivingLicenseApplicationInfo((int)dgvListLDLapp.CurrentRow.Cells[0].Value);
+            frm.ShowDialog();
+            _RefreshLocalDrivingLicensesList();
+        }
     }
 }

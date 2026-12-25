@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             lblTitle = new Label();
             txtFilter = new TextBox();
             lblRecordsCount = new Label();
@@ -38,8 +39,24 @@
             dgvListLDLapp = new DataGridView();
             pictureBox1 = new PictureBox();
             btnAddNewApp = new Button();
+            contextMenuStrip1 = new ContextMenuStrip(components);
+            showApplicationDetailsToolStripMenuItem = new ToolStripMenuItem();
+            toolStripSeparator1 = new ToolStripSeparator();
+            editApplicationToolStripMenuItem = new ToolStripMenuItem();
+            deleteApplicationToolStripMenuItem = new ToolStripMenuItem();
+            toolStripSeparator2 = new ToolStripSeparator();
+            cancelApplicationToolStripMenuItem = new ToolStripMenuItem();
+            toolStripSeparator3 = new ToolStripSeparator();
+            sechduleTestsToolStripMenuItem = new ToolStripMenuItem();
+            toolStripSeparator4 = new ToolStripSeparator();
+            issueDrivingLicenseFirstTimeToolStripMenuItem = new ToolStripMenuItem();
+            toolStripSeparator5 = new ToolStripSeparator();
+            showLicenseToolStripMenuItem = new ToolStripMenuItem();
+            toolStripSeparator6 = new ToolStripSeparator();
+            showPersonLicenseHistoryToolStripMenuItem = new ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)dgvListLDLapp).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            contextMenuStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // lblTitle
@@ -127,6 +144,7 @@
             dgvListLDLapp.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
             dgvListLDLapp.BackgroundColor = Color.White;
             dgvListLDLapp.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvListLDLapp.ContextMenuStrip = contextMenuStrip1;
             dgvListLDLapp.Location = new Point(16, 254);
             dgvListLDLapp.Name = "dgvListLDLapp";
             dgvListLDLapp.ReadOnly = true;
@@ -153,6 +171,91 @@
             btnAddNewApp.TabIndex = 30;
             btnAddNewApp.UseVisualStyleBackColor = true;
             btnAddNewApp.Click += btnAddNewApp_Click;
+            // 
+            // contextMenuStrip1
+            // 
+            contextMenuStrip1.Items.AddRange(new ToolStripItem[] { showApplicationDetailsToolStripMenuItem, toolStripSeparator1, editApplicationToolStripMenuItem, deleteApplicationToolStripMenuItem, toolStripSeparator2, cancelApplicationToolStripMenuItem, toolStripSeparator3, sechduleTestsToolStripMenuItem, toolStripSeparator4, issueDrivingLicenseFirstTimeToolStripMenuItem, toolStripSeparator5, showLicenseToolStripMenuItem, toolStripSeparator6, showPersonLicenseHistoryToolStripMenuItem });
+            contextMenuStrip1.Name = "contextMenuStrip1";
+            contextMenuStrip1.Size = new Size(246, 216);
+            // 
+            // showApplicationDetailsToolStripMenuItem
+            // 
+            showApplicationDetailsToolStripMenuItem.Name = "showApplicationDetailsToolStripMenuItem";
+            showApplicationDetailsToolStripMenuItem.Size = new Size(245, 22);
+            showApplicationDetailsToolStripMenuItem.Text = "Show Application Details";
+            showApplicationDetailsToolStripMenuItem.Click += showApplicationDetailsToolStripMenuItem_Click;
+            // 
+            // toolStripSeparator1
+            // 
+            toolStripSeparator1.Name = "toolStripSeparator1";
+            toolStripSeparator1.Size = new Size(242, 6);
+            // 
+            // editApplicationToolStripMenuItem
+            // 
+            editApplicationToolStripMenuItem.Name = "editApplicationToolStripMenuItem";
+            editApplicationToolStripMenuItem.Size = new Size(245, 22);
+            editApplicationToolStripMenuItem.Text = "Edit Application";
+            // 
+            // deleteApplicationToolStripMenuItem
+            // 
+            deleteApplicationToolStripMenuItem.Name = "deleteApplicationToolStripMenuItem";
+            deleteApplicationToolStripMenuItem.Size = new Size(245, 22);
+            deleteApplicationToolStripMenuItem.Text = "Delete Application";
+            // 
+            // toolStripSeparator2
+            // 
+            toolStripSeparator2.Name = "toolStripSeparator2";
+            toolStripSeparator2.Size = new Size(242, 6);
+            // 
+            // cancelApplicationToolStripMenuItem
+            // 
+            cancelApplicationToolStripMenuItem.Name = "cancelApplicationToolStripMenuItem";
+            cancelApplicationToolStripMenuItem.Size = new Size(245, 22);
+            cancelApplicationToolStripMenuItem.Text = "Cancel Application";
+            // 
+            // toolStripSeparator3
+            // 
+            toolStripSeparator3.Name = "toolStripSeparator3";
+            toolStripSeparator3.Size = new Size(242, 6);
+            // 
+            // sechduleTestsToolStripMenuItem
+            // 
+            sechduleTestsToolStripMenuItem.Name = "sechduleTestsToolStripMenuItem";
+            sechduleTestsToolStripMenuItem.Size = new Size(245, 22);
+            sechduleTestsToolStripMenuItem.Text = "Sechdule Tests";
+            // 
+            // toolStripSeparator4
+            // 
+            toolStripSeparator4.Name = "toolStripSeparator4";
+            toolStripSeparator4.Size = new Size(242, 6);
+            // 
+            // issueDrivingLicenseFirstTimeToolStripMenuItem
+            // 
+            issueDrivingLicenseFirstTimeToolStripMenuItem.Name = "issueDrivingLicenseFirstTimeToolStripMenuItem";
+            issueDrivingLicenseFirstTimeToolStripMenuItem.Size = new Size(245, 22);
+            issueDrivingLicenseFirstTimeToolStripMenuItem.Text = "Issue Driving License (First Time)";
+            // 
+            // toolStripSeparator5
+            // 
+            toolStripSeparator5.Name = "toolStripSeparator5";
+            toolStripSeparator5.Size = new Size(242, 6);
+            // 
+            // showLicenseToolStripMenuItem
+            // 
+            showLicenseToolStripMenuItem.Name = "showLicenseToolStripMenuItem";
+            showLicenseToolStripMenuItem.Size = new Size(245, 22);
+            showLicenseToolStripMenuItem.Text = "Show License";
+            // 
+            // toolStripSeparator6
+            // 
+            toolStripSeparator6.Name = "toolStripSeparator6";
+            toolStripSeparator6.Size = new Size(242, 6);
+            // 
+            // showPersonLicenseHistoryToolStripMenuItem
+            // 
+            showPersonLicenseHistoryToolStripMenuItem.Name = "showPersonLicenseHistoryToolStripMenuItem";
+            showPersonLicenseHistoryToolStripMenuItem.Size = new Size(245, 22);
+            showPersonLicenseHistoryToolStripMenuItem.Text = "Show Person License History";
             // 
             // frmListLocalDrivingLicenseApplications
             // 
@@ -181,6 +284,7 @@
             Resize += frmListLocalDrivingLicenseApplications_Resize;
             ((System.ComponentModel.ISupportInitialize)dgvListLDLapp).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            contextMenuStrip1.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -200,5 +304,20 @@
         private PictureBox pictureBox1;
         private Button btnAddNewApplication;
         private Button btnAddNewApp;
+        private ContextMenuStrip contextMenuStrip1;
+        private ToolStripMenuItem showApplicationDetailsToolStripMenuItem;
+        private ToolStripSeparator toolStripSeparator1;
+        private ToolStripMenuItem editApplicationToolStripMenuItem;
+        private ToolStripMenuItem deleteApplicationToolStripMenuItem;
+        private ToolStripSeparator toolStripSeparator2;
+        private ToolStripMenuItem cancelApplicationToolStripMenuItem;
+        private ToolStripSeparator toolStripSeparator3;
+        private ToolStripMenuItem sechduleTestsToolStripMenuItem;
+        private ToolStripSeparator toolStripSeparator4;
+        private ToolStripMenuItem issueDrivingLicenseFirstTimeToolStripMenuItem;
+        private ToolStripSeparator toolStripSeparator5;
+        private ToolStripMenuItem showLicenseToolStripMenuItem;
+        private ToolStripSeparator toolStripSeparator6;
+        private ToolStripMenuItem showPersonLicenseHistoryToolStripMenuItem;
     }
 }
