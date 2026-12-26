@@ -139,7 +139,7 @@
 --	TestAppointmentId INT NOT NULL,
 --	CONSTRAINT FK_AppId
 --		FOREIGN KEY (TestAppointmentId) REFERENCES TestAppointments(TestAppointmentId),
---	TestResult FLOAT NOT NULL,
+--	TestResult BIT NOT NULL,
 --	Notes NVARCHAR(150) NOT NULL,
 --	CreatedByUserId INT NOT NULL,
 --	CONSTRAINT FK_CreatedUserId
