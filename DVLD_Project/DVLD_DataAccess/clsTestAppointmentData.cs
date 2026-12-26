@@ -6,7 +6,7 @@ namespace DVLD_DataAccess
 {
     public class clsTestAppointmentData
     {
-        public static bool GetTestAppointmentInfoByID(int TestAppointmentId,ref int TestTypeId, int LocalDrivingLicenseApplicationId, ref DateTime AppointmentDate, ref decimal PaidFees, ref int CreatedByUserId, ref bool isLocked, ref int RetakeTestApplicationId)
+        public static bool GetTestAppointmentInfoByID(int TestAppointmentId,ref int TestTypeId, ref int LocalDrivingLicenseApplicationId, ref DateTime AppointmentDate, ref decimal PaidFees, ref int CreatedByUserId, ref bool isLocked, ref int RetakeTestApplicationId)
         {
             bool isFound = false;
 
