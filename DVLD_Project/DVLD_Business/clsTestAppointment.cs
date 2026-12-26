@@ -3,7 +3,11 @@ using DVLD_DataAccess;
 
 namespace DVLD_Business
 {
-    internal class clsTestAppointment
+    public class clsTestAppointment
     {
+        public static clsTestAppointment Find(int TestAppointmentID)
+        {
+            return null;
+        }
     }
 }
