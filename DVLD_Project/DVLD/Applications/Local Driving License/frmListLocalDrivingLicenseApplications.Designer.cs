@@ -37,8 +37,6 @@
             label2 = new Label();
             btnClose = new Button();
             dgvListLDLapp = new DataGridView();
-            pictureBox1 = new PictureBox();
-            btnAddNewApp = new Button();
             contextMenuStrip1 = new ContextMenuStrip(components);
             showApplicationDetailsToolStripMenuItem = new ToolStripMenuItem();
             toolStripSeparator1 = new ToolStripSeparator();
@@ -48,15 +46,20 @@
             cancelApplicationToolStripMenuItem = new ToolStripMenuItem();
             toolStripSeparator3 = new ToolStripSeparator();
             sechduleTestsToolStripMenuItem = new ToolStripMenuItem();
+            schuduleVisionTestToolStripMenuItem = new ToolStripMenuItem();
+            sechduleWrittenTestToolStripMenuItem = new ToolStripMenuItem();
+            sechduleStreetTestToolStripMenuItem = new ToolStripMenuItem();
             toolStripSeparator4 = new ToolStripSeparator();
             issueDrivingLicenseFirstTimeToolStripMenuItem = new ToolStripMenuItem();
             toolStripSeparator5 = new ToolStripSeparator();
             showLicenseToolStripMenuItem = new ToolStripMenuItem();
             toolStripSeparator6 = new ToolStripSeparator();
             showPersonLicenseHistoryToolStripMenuItem = new ToolStripMenuItem();
+            pictureBox1 = new PictureBox();
+            btnAddNewApp = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvListLDLapp).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             contextMenuStrip1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // lblTitle
@@ -78,6 +81,8 @@
             txtFilter.Size = new Size(230, 29);
             txtFilter.TabIndex = 28;
             txtFilter.Visible = false;
+            txtFilter.TextChanged += txtFilter_TextChanged;
+            txtFilter.KeyPress += txtFilter_KeyPress;
             // 
             // lblRecordsCount
             // 
@@ -111,6 +116,7 @@
             cbxFilerBy.Size = new Size(147, 29);
             cbxFilerBy.TabIndex = 23;
             cbxFilerBy.Text = "None";
+            cbxFilerBy.SelectedIndexChanged += cbxFilerBy_SelectedIndexChanged;
             // 
             // label2
             // 
@@ -151,27 +157,6 @@
             dgvListLDLapp.Size = new Size(1158, 274);
             dgvListLDLapp.TabIndex = 21;
             // 
-            // pictureBox1
-            // 
-            pictureBox1.Image = Properties.Resources.Applications;
-            pictureBox1.Location = new Point(413, 21);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(261, 121);
-            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox1.TabIndex = 29;
-            pictureBox1.TabStop = false;
-            // 
-            // btnAddNewApp
-            // 
-            btnAddNewApp.FlatStyle = FlatStyle.Flat;
-            btnAddNewApp.Image = Properties.Resources.papers_321;
-            btnAddNewApp.Location = new Point(1113, 210);
-            btnAddNewApp.Name = "btnAddNewApp";
-            btnAddNewApp.Size = new Size(61, 38);
-            btnAddNewApp.TabIndex = 30;
-            btnAddNewApp.UseVisualStyleBackColor = true;
-            btnAddNewApp.Click += btnAddNewApp_Click;
-            // 
             // contextMenuStrip1
             // 
             contextMenuStrip1.Items.AddRange(new ToolStripItem[] { showApplicationDetailsToolStripMenuItem, toolStripSeparator1, editApplicationToolStripMenuItem, deleteApplicationToolStripMenuItem, toolStripSeparator2, cancelApplicationToolStripMenuItem, toolStripSeparator3, sechduleTestsToolStripMenuItem, toolStripSeparator4, issueDrivingLicenseFirstTimeToolStripMenuItem, toolStripSeparator5, showLicenseToolStripMenuItem, toolStripSeparator6, showPersonLicenseHistoryToolStripMenuItem });
@@ -195,12 +180,14 @@
             editApplicationToolStripMenuItem.Name = "editApplicationToolStripMenuItem";
             editApplicationToolStripMenuItem.Size = new Size(245, 22);
             editApplicationToolStripMenuItem.Text = "Edit Application";
+            editApplicationToolStripMenuItem.Click += editApplicationToolStripMenuItem_Click;
             // 
             // deleteApplicationToolStripMenuItem
             // 
             deleteApplicationToolStripMenuItem.Name = "deleteApplicationToolStripMenuItem";
             deleteApplicationToolStripMenuItem.Size = new Size(245, 22);
             deleteApplicationToolStripMenuItem.Text = "Delete Application";
+            deleteApplicationToolStripMenuItem.Click += deleteApplicationToolStripMenuItem_Click;
             // 
             // toolStripSeparator2
             // 
@@ -212,6 +199,7 @@
             cancelApplicationToolStripMenuItem.Name = "cancelApplicationToolStripMenuItem";
             cancelApplicationToolStripMenuItem.Size = new Size(245, 22);
             cancelApplicationToolStripMenuItem.Text = "Cancel Application";
+            cancelApplicationToolStripMenuItem.Click += cancelApplicationToolStripMenuItem_Click;
             // 
             // toolStripSeparator3
             // 
@@ -220,9 +208,31 @@
             // 
             // sechduleTestsToolStripMenuItem
             // 
+            sechduleTestsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { schuduleVisionTestToolStripMenuItem, sechduleWrittenTestToolStripMenuItem, sechduleStreetTestToolStripMenuItem });
             sechduleTestsToolStripMenuItem.Name = "sechduleTestsToolStripMenuItem";
             sechduleTestsToolStripMenuItem.Size = new Size(245, 22);
             sechduleTestsToolStripMenuItem.Text = "Sechdule Tests";
+            // 
+            // schuduleVisionTestToolStripMenuItem
+            // 
+            schuduleVisionTestToolStripMenuItem.Name = "schuduleVisionTestToolStripMenuItem";
+            schuduleVisionTestToolStripMenuItem.Size = new Size(187, 22);
+            schuduleVisionTestToolStripMenuItem.Text = "Schedule Vision Test";
+            schuduleVisionTestToolStripMenuItem.Click += schuduleVisionTestToolStripMenuItem_Click;
+            // 
+            // sechduleWrittenTestToolStripMenuItem
+            // 
+            sechduleWrittenTestToolStripMenuItem.Name = "sechduleWrittenTestToolStripMenuItem";
+            sechduleWrittenTestToolStripMenuItem.Size = new Size(187, 22);
+            sechduleWrittenTestToolStripMenuItem.Text = "Schedule Written Test";
+            sechduleWrittenTestToolStripMenuItem.Click += sechduleWrittenTestToolStripMenuItem_Click;
+            // 
+            // sechduleStreetTestToolStripMenuItem
+            // 
+            sechduleStreetTestToolStripMenuItem.Name = "sechduleStreetTestToolStripMenuItem";
+            sechduleStreetTestToolStripMenuItem.Size = new Size(187, 22);
+            sechduleStreetTestToolStripMenuItem.Text = "Schedule Street Test";
+            sechduleStreetTestToolStripMenuItem.Click += sechduleStreetTestToolStripMenuItem_Click;
             // 
             // toolStripSeparator4
             // 
@@ -234,6 +244,7 @@
             issueDrivingLicenseFirstTimeToolStripMenuItem.Name = "issueDrivingLicenseFirstTimeToolStripMenuItem";
             issueDrivingLicenseFirstTimeToolStripMenuItem.Size = new Size(245, 22);
             issueDrivingLicenseFirstTimeToolStripMenuItem.Text = "Issue Driving License (First Time)";
+            issueDrivingLicenseFirstTimeToolStripMenuItem.Click += issueDrivingLicenseFirstTimeToolStripMenuItem_Click;
             // 
             // toolStripSeparator5
             // 
@@ -245,6 +256,7 @@
             showLicenseToolStripMenuItem.Name = "showLicenseToolStripMenuItem";
             showLicenseToolStripMenuItem.Size = new Size(245, 22);
             showLicenseToolStripMenuItem.Text = "Show License";
+            showLicenseToolStripMenuItem.Click += showLicenseToolStripMenuItem_Click;
             // 
             // toolStripSeparator6
             // 
@@ -256,6 +268,28 @@
             showPersonLicenseHistoryToolStripMenuItem.Name = "showPersonLicenseHistoryToolStripMenuItem";
             showPersonLicenseHistoryToolStripMenuItem.Size = new Size(245, 22);
             showPersonLicenseHistoryToolStripMenuItem.Text = "Show Person License History";
+            showPersonLicenseHistoryToolStripMenuItem.Click += showPersonLicenseHistoryToolStripMenuItem_Click;
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.Image = Properties.Resources.Applications;
+            pictureBox1.Location = new Point(413, 21);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(261, 121);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 29;
+            pictureBox1.TabStop = false;
+            // 
+            // btnAddNewApp
+            // 
+            btnAddNewApp.FlatStyle = FlatStyle.Flat;
+            btnAddNewApp.Image = Properties.Resources.papers_321;
+            btnAddNewApp.Location = new Point(1113, 210);
+            btnAddNewApp.Name = "btnAddNewApp";
+            btnAddNewApp.Size = new Size(61, 38);
+            btnAddNewApp.TabIndex = 30;
+            btnAddNewApp.UseVisualStyleBackColor = true;
+            btnAddNewApp.Click += btnAddNewApp_Click;
             // 
             // frmListLocalDrivingLicenseApplications
             // 
@@ -283,8 +317,8 @@
             Load += frmListLocalDrivingLicenseApplications_Load;
             Resize += frmListLocalDrivingLicenseApplications_Resize;
             ((System.ComponentModel.ISupportInitialize)dgvListLDLapp).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             contextMenuStrip1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -319,5 +353,8 @@
         private ToolStripMenuItem showLicenseToolStripMenuItem;
         private ToolStripSeparator toolStripSeparator6;
         private ToolStripMenuItem showPersonLicenseHistoryToolStripMenuItem;
+        private ToolStripMenuItem schuduleVisionTestToolStripMenuItem;
+        private ToolStripMenuItem sechduleWrittenTestToolStripMenuItem;
+        private ToolStripMenuItem sechduleStreetTestToolStripMenuItem;
     }
 }
