@@ -131,7 +131,7 @@
 --	CreatedByUserId INT NOT NULL,
 --	CONSTRAINT FK_UserId
 --		FOREIGN KEY (CreatedByUserId) REFERENCES Users(UserId),
---	isLocked TINYINT NOT NULL
+--	isLocked BIT NOT NULL
 --);
 
 --CREATE TABLE Tests (
