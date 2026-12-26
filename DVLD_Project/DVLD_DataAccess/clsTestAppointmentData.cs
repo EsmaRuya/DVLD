@@ -4,7 +4,8 @@ using System.Data.SqlClient;
 
 namespace DVLD_DataAccess
 {
-    internal class clsTestAppointmentData
+    public class clsTestAppointmentData
     {
+
     }
 }
