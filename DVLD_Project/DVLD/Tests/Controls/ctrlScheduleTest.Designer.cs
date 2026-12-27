@@ -40,7 +40,7 @@
             lblRetakeAppFees = new Label();
             pictureBox8 = new PictureBox();
             label15 = new Label();
-            dateTimePicker = new DateTimePicker();
+            dtpTestDate = new DateTimePicker();
             lblFees = new Label();
             lblTrial = new Label();
             lblName = new Label();
@@ -59,7 +59,7 @@
             label4 = new Label();
             label3 = new Label();
             lblSubTitle = new Label();
-            label1 = new Label();
+            lblTitle = new Label();
             pictureBox = new PictureBox();
             gbTestType.SuspendLayout();
             gbRetakeTestInfo.SuspendLayout();
@@ -79,7 +79,7 @@
             // 
             gbTestType.Controls.Add(btnSave);
             gbTestType.Controls.Add(gbRetakeTestInfo);
-            gbTestType.Controls.Add(dateTimePicker);
+            gbTestType.Controls.Add(dtpTestDate);
             gbTestType.Controls.Add(lblFees);
             gbTestType.Controls.Add(lblTrial);
             gbTestType.Controls.Add(lblName);
@@ -98,7 +98,7 @@
             gbTestType.Controls.Add(label4);
             gbTestType.Controls.Add(label3);
             gbTestType.Controls.Add(lblSubTitle);
-            gbTestType.Controls.Add(label1);
+            gbTestType.Controls.Add(lblTitle);
             gbTestType.Controls.Add(pictureBox);
             gbTestType.Location = new Point(7, 3);
             gbTestType.Name = "gbTestType";
@@ -119,6 +119,7 @@
             btnSave.TabIndex = 9;
             btnSave.Text = "Save";
             btnSave.UseVisualStyleBackColor = true;
+            btnSave.Click += btnSave_Click;
             // 
             // gbRetakeTestInfo
             // 
@@ -222,14 +223,14 @@
             label15.TabIndex = 21;
             label15.Text = "R. App Fees";
             // 
-            // dateTimePicker
+            // dtpTestDate
             // 
-            dateTimePicker.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dateTimePicker.Format = DateTimePickerFormat.Short;
-            dateTimePicker.Location = new Point(169, 370);
-            dateTimePicker.Name = "dateTimePicker";
-            dateTimePicker.Size = new Size(168, 29);
-            dateTimePicker.TabIndex = 21;
+            dtpTestDate.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dtpTestDate.Format = DateTimePickerFormat.Short;
+            dtpTestDate.Location = new Point(169, 370);
+            dtpTestDate.Name = "dtpTestDate";
+            dtpTestDate.Size = new Size(168, 29);
+            dtpTestDate.TabIndex = 21;
             // 
             // lblFees
             // 
@@ -397,20 +398,20 @@
             lblSubTitle.ForeColor = Color.FromArgb(192, 0, 0);
             lblSubTitle.Location = new Point(87, 191);
             lblSubTitle.Name = "lblSubTitle";
-            lblSubTitle.Size = new Size(311, 17);
+            lblSubTitle.Size = new Size(325, 17);
             lblSubTitle.TabIndex = 2;
-            lblSubTitle.Text = "Cannot schedule, Vision Test should be passed first.";
+            lblSubTitle.Text = "Cannot schedule! The vision test must be passed first.";
             // 
-            // label1
+            // lblTitle
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.ForeColor = SystemColors.ActiveCaption;
-            label1.Location = new Point(177, 163);
-            label1.Name = "label1";
-            label1.Size = new Size(131, 25);
-            label1.TabIndex = 1;
-            label1.Text = "Schedule Test";
+            lblTitle.AutoSize = true;
+            lblTitle.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTitle.ForeColor = SystemColors.ActiveCaption;
+            lblTitle.Location = new Point(177, 163);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Size = new Size(131, 25);
+            lblTitle.TabIndex = 1;
+            lblTitle.Text = "Schedule Test";
             // 
             // pictureBox
             // 
@@ -454,7 +455,7 @@
         private GroupBox gbTestType;
         private Label label3;
         private Label lblSubTitle;
-        private Label label1;
+        private Label lblTitle;
         private PictureBox pictureBox;
         private Label label7;
         private Label label6;
@@ -472,7 +473,7 @@
         private PictureBox pictureBox7;
         private PictureBox pictureBox4;
         private PictureBox pictureBox3;
-        private DateTimePicker dateTimePicker;
+        private DateTimePicker dtpTestDate;
         private GroupBox gbRetakeTestInfo;
         private Label lblRetakeTestAppID;
         private PictureBox pictureBox10;
