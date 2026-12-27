@@ -68,6 +68,7 @@
             Controls.Add(ctrlDrivingLicenseApplicationInfo);
             Name = "frmLocalDrivingLicenseApplicationInfo";
             Text = "Local Driving License Application Info";
+            Resize += frmLocalDrivingLicenseApplicationInfo_Resize;
             ResumeLayout(false);
         }
 

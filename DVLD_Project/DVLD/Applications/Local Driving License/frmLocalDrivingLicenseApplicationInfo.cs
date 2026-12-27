@@ -21,5 +21,10 @@ namespace DVLD.Applications.Local_Driving_License
         {
             ctrlDrivingLicenseApplicationInfo.LoadApplicationInfoByLocalDrivingLicenseAppID(_ApplicationID);
         }
+
+        private void frmLocalDrivingLicenseApplicationInfo_Resize(object sender, EventArgs e)
+        {
+            this.Size = new Size(1070, 593);
+        }
     }
 }
