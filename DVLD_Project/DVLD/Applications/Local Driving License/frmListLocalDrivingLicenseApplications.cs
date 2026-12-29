@@ -1,4 +1,5 @@
-﻿using DVLD_Business;
+﻿using DVLD.Tests;
+using DVLD_Business;
 using System;
 using System.Data;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
@@ -14,6 +15,14 @@ namespace DVLD.Applications.Local_Driving_License
             InitializeComponent();
         }
 
+        private void _ScheduleTest(clsTestType.enTestType TestType)
+        {
+            int LocalDrivingLicenseApplicationID = (int)dgvListLDLapp.CurrentRow.Cells[0].Value;
+
+            frmListTestAppointment frm = new frmListTestAppointment(LocalDrivingLicenseApplicationID, TestType);
+            frm.ShowDialog();
+            _RefreshLocalDrivingLicensesList();
+        }
         private void _RefreshLocalDrivingLicensesList()
         {
             _dtLocalDrivingLicenses = clsLocalDrivingLicenseApplication.GetAllLocalDrivingLicenseApplications();
@@ -106,7 +115,7 @@ namespace DVLD.Applications.Local_Driving_License
         {
             txtFilter.Visible = (cbxFilerBy.Text != "None");
 
-            if(txtFilter.Visible)
+            if (txtFilter.Visible)
             {
                 txtFilter.Text = "";
                 txtFilter.Focus();
@@ -151,9 +160,9 @@ namespace DVLD.Applications.Local_Driving_License
 
             clsLocalDrivingLicenseApplication LocalDrivingLicenseApplication = clsLocalDrivingLicenseApplication.FindByLocalDrivingApplicationLicenseID(LocalDrivingLicenseApplicationID);
 
-            if(LocalDrivingLicenseApplication != null)
+            if (LocalDrivingLicenseApplication != null)
             {
-                if(LocalDrivingLicenseApplication.Delete())
+                if (LocalDrivingLicenseApplication.Delete())
                 {
                     MessageBox.Show("Application is deleted successfully!", "Deleted", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     _RefreshLocalDrivingLicensesList();
@@ -190,34 +199,55 @@ namespace DVLD.Applications.Local_Driving_License
 
         private void schuduleVisionTestToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            _ScheduleTest(clsTestType.enTestType.VisionTest);
         }
 
         private void sechduleWrittenTestToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            _ScheduleTest(clsTestType.enTestType.WrittenTest);
         }
 
         private void sechduleStreetTestToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
+        { 
+            _ScheduleTest(clsTestType.enTestType.StreetTest);
         }
 
-        private void issueDrivingLicenseFirstTimeToolStripMenuItem_Click(object sender, EventArgs e)
+        private void contextMenuStrip1_Opening(object sender, System.ComponentModel.CancelEventArgs e)
         {
+            int LocalDrivingLicenseApplicationID = (int)dgvListLDLapp.CurrentRow.Cells[0].Value;
 
+            clsLocalDrivingLicenseApplication LocalDrivingLicenseApplication = clsLocalDrivingLicenseApplication.FindByLocalDrivingApplicationLicenseID(LocalDrivingLicenseApplicationID);
+
+            int TotalPassedTests = (int)dgvListLDLapp.CurrentRow.Cells[5].Value;
+
+            bool LicenseExists = LocalDrivingLicenseApplication.isLicenseIssued();
+
+            issueDrivingLicenseFirstTimeToolStripMenuItem.Enabled = (TotalPassedTests == 3) && !LicenseExists;
+
+            showLicenseToolStripMenuItem.Enabled = LicenseExists;
+
+            editApplicationToolStripMenuItem.Enabled = !LicenseExists && (LocalDrivingLicenseApplication.ApplicationStatus == clsApplication.enApplicationStatus.New);
+
+            SechduleTestsMenu.Enabled = !LicenseExists;
+
+            cancelApplicationToolStripMenuItem.Enabled = (LocalDrivingLicenseApplication.ApplicationStatus == clsApplication.enApplicationStatus.New);
+
+            deleteApplicationToolStripMenuItem.Enabled = (LocalDrivingLicenseApplication.ApplicationStatus == clsApplication.enApplicationStatus.New);
+
+            bool PassedVisionTest = LocalDrivingLicenseApplication.DoesPassTestType(clsTestType.enTestType.VisionTest);
+            bool PassedWrittenTest = LocalDrivingLicenseApplication.DoesPassTestType(clsTestType.enTestType.WrittenTest);
+            bool PassedStreetTest = LocalDrivingLicenseApplication.DoesPassTestType(clsTestType.enTestType.StreetTest);
+
+            SechduleTestsMenu.Enabled = (!PassedVisionTest || !PassedWrittenTest || !PassedStreetTest) && (LocalDrivingLicenseApplication.ApplicationStatus == clsApplication.enApplicationStatus.New);
+
+            if(SechduleTestsMenu.Enabled)
+            {
+                schuduleVisionTestToolStripMenuItem.Enabled = !PassedVisionTest;
+
+                sechduleWrittenTestToolStripMenuItem.Enabled = PassedVisionTest && !PassedWrittenTest;
+
+                sechduleStreetTestToolStripMenuItem.Enabled = PassedVisionTest && PassedWrittenTest && !PassedStreetTest;
+            }
         }
-
-        private void showLicenseToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void showPersonLicenseHistoryToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
-
     }
 }

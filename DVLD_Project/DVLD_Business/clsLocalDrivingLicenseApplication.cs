@@ -15,7 +15,7 @@ namespace DVLD_Business
         public int LicenseClassID { set; get; }
         public string PersonFullName
         {
-            get { return base.PersonInfo.FullName; }
+            get { return clsPerson.Find(ApplicantPersonID).FullName; }
         }
    
 

@@ -150,6 +150,7 @@
             retakeTestToolStripMenuItem.Name = "retakeTestToolStripMenuItem";
             retakeTestToolStripMenuItem.Size = new Size(386, 26);
             retakeTestToolStripMenuItem.Text = "Retake test";
+            retakeTestToolStripMenuItem.Click += retakeTestToolStripMenuItem_Click;
             // 
             // toolStripSeparator3
             // 
@@ -217,6 +218,7 @@
             driversToolStripMenuItem.Name = "driversToolStripMenuItem";
             driversToolStripMenuItem.Size = new Size(140, 68);
             driversToolStripMenuItem.Text = "Drivers";
+            driversToolStripMenuItem.Click += driversToolStripMenuItem_Click;
             // 
             // usersToolStripMenuItem
             // 

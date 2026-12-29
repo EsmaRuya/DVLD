@@ -65,8 +65,11 @@
             ClientSize = new Size(524, 684);
             Controls.Add(btnClose);
             Controls.Add(ctrlScheduleTest);
+            MaximizeBox = false;
+            MinimizeBox = false;
             Name = "frmScheduleTest";
-            Text = "frmScheduleTest";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Schedule Test";
             Load += frmScheduleTest_Load;
             Resize += frmScheduleTest_Resize;
             ResumeLayout(false);

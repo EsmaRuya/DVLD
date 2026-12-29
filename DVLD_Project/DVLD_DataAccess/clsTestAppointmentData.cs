@@ -57,9 +57,9 @@ namespace DVLD_DataAccess
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString);
 
-            string query = @"SELECT TOP 1 FROM TestAppointments  
+            string query = @"SELECT TOP 1 * FROM TestAppointments  
                              WHERE (TestTypeId = @TestTypeId)
-                             AND LocalDrivingLicenseApplicationId = @LocalDrivingLicenseApplicationId)  
+                             AND (LocalDrivingLicenseApplicationId = @LocalDrivingLicenseApplicationId)  
                              ORDER BY TestAppointmentId DESC";
 
             SqlCommand cmd = new SqlCommand(query, connection);
@@ -136,7 +136,7 @@ namespace DVLD_DataAccess
             string query = @"SELECT TestAppointmentId,
                                     AppointmentDate,
                                     PaidFees,
-                                    isLooked,
+                                    isLocked
                              FROM TestAppointments
                              WHERE TestTypeId = @TestTypeId
                              AND LocalDrivingLicenseApplicationId = @LocalDrivingLicenseApplicationId
@@ -179,12 +179,12 @@ namespace DVLD_DataAccess
                                   isLocked,
                                   RetakeTestApplicationId)
                             VALUES (@TestTypeId,
-                                  @LocalDrivingLicenseApplicationId,
-                                  @AppointmentDate,
-                                  @PaidFees,
-                                  @CreatedByUserId,
-                                  0,
-                                  @RetakeTestApplicationId)
+                                    @LocalDrivingLicenseApplicationId,
+                                    @AppointmentDate,
+                                    @PaidFees,
+                                    @CreatedByUserId,
+                                    0,
+                                    @RetakeTestApplicationId)
 
                              SELECT SCOPE_IDENTITY();";
 
@@ -240,17 +240,20 @@ namespace DVLD_DataAccess
             cmd.Parameters.AddWithValue("@PaidFees", PaidFees);
             cmd.Parameters.AddWithValue("@CreatedByUserId", CreatedByUserId);
             cmd.Parameters.AddWithValue("@isLocked", isLocked);
-            cmd.Parameters.AddWithValue("@RetakeTestApplicationId", RetakeTestApplicationId);
+            if(RetakeTestApplicationId == -1)
+                cmd.Parameters.AddWithValue("@RetakeTestApplicationId", DBNull.Value);
+            else
+                cmd.Parameters.AddWithValue("@RetakeTestApplicationId", RetakeTestApplicationId);
 
             try
-            {
-                connection.Open();
-                rowsAffected = cmd.ExecuteNonQuery();
-            }
+                {
+                    connection.Open();
+                    rowsAffected = cmd.ExecuteNonQuery();
+                }
 
-            catch (Exception ex) { throw; }
+                catch (Exception ex) { throw; }
 
-            finally { connection.Close(); }
+                finally { connection.Close(); }
 
             return (rowsAffected > 0);
         }

@@ -9,7 +9,7 @@ namespace DVLD.Tests
         private int _AppointmentID = -1;
         private clsTestType.enTestType _TestTypeID = clsTestType.enTestType.VisionTest;
 
-        public frmScheduleTest(int LocalDrivingLicenseApplicationID, clsTestType.enTestType TestTypeID, int AppointmentID)
+        public frmScheduleTest(int LocalDrivingLicenseApplicationID, clsTestType.enTestType TestTypeID, int AppointmentID = -1)
         {
             InitializeComponent();
 

@@ -45,7 +45,7 @@
             toolStripSeparator2 = new ToolStripSeparator();
             cancelApplicationToolStripMenuItem = new ToolStripMenuItem();
             toolStripSeparator3 = new ToolStripSeparator();
-            sechduleTestsToolStripMenuItem = new ToolStripMenuItem();
+            SechduleTestsMenu = new ToolStripMenuItem();
             schuduleVisionTestToolStripMenuItem = new ToolStripMenuItem();
             sechduleWrittenTestToolStripMenuItem = new ToolStripMenuItem();
             sechduleStreetTestToolStripMenuItem = new ToolStripMenuItem();
@@ -159,9 +159,10 @@
             // 
             // contextMenuStrip1
             // 
-            contextMenuStrip1.Items.AddRange(new ToolStripItem[] { showApplicationDetailsToolStripMenuItem, toolStripSeparator1, editApplicationToolStripMenuItem, deleteApplicationToolStripMenuItem, toolStripSeparator2, cancelApplicationToolStripMenuItem, toolStripSeparator3, sechduleTestsToolStripMenuItem, toolStripSeparator4, issueDrivingLicenseFirstTimeToolStripMenuItem, toolStripSeparator5, showLicenseToolStripMenuItem, toolStripSeparator6, showPersonLicenseHistoryToolStripMenuItem });
+            contextMenuStrip1.Items.AddRange(new ToolStripItem[] { showApplicationDetailsToolStripMenuItem, toolStripSeparator1, editApplicationToolStripMenuItem, deleteApplicationToolStripMenuItem, toolStripSeparator2, cancelApplicationToolStripMenuItem, toolStripSeparator3, SechduleTestsMenu, toolStripSeparator4, issueDrivingLicenseFirstTimeToolStripMenuItem, toolStripSeparator5, showLicenseToolStripMenuItem, toolStripSeparator6, showPersonLicenseHistoryToolStripMenuItem });
             contextMenuStrip1.Name = "contextMenuStrip1";
-            contextMenuStrip1.Size = new Size(246, 216);
+            contextMenuStrip1.Size = new Size(246, 238);
+            contextMenuStrip1.Opening += contextMenuStrip1_Opening;
             // 
             // showApplicationDetailsToolStripMenuItem
             // 
@@ -206,12 +207,12 @@
             toolStripSeparator3.Name = "toolStripSeparator3";
             toolStripSeparator3.Size = new Size(242, 6);
             // 
-            // sechduleTestsToolStripMenuItem
+            // SechduleTestsMenu
             // 
-            sechduleTestsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { schuduleVisionTestToolStripMenuItem, sechduleWrittenTestToolStripMenuItem, sechduleStreetTestToolStripMenuItem });
-            sechduleTestsToolStripMenuItem.Name = "sechduleTestsToolStripMenuItem";
-            sechduleTestsToolStripMenuItem.Size = new Size(245, 22);
-            sechduleTestsToolStripMenuItem.Text = "Sechdule Tests";
+            SechduleTestsMenu.DropDownItems.AddRange(new ToolStripItem[] { schuduleVisionTestToolStripMenuItem, sechduleWrittenTestToolStripMenuItem, sechduleStreetTestToolStripMenuItem });
+            SechduleTestsMenu.Name = "SechduleTestsMenu";
+            SechduleTestsMenu.Size = new Size(245, 22);
+            SechduleTestsMenu.Text = "Sechdule Tests";
             // 
             // schuduleVisionTestToolStripMenuItem
             // 
@@ -244,7 +245,6 @@
             issueDrivingLicenseFirstTimeToolStripMenuItem.Name = "issueDrivingLicenseFirstTimeToolStripMenuItem";
             issueDrivingLicenseFirstTimeToolStripMenuItem.Size = new Size(245, 22);
             issueDrivingLicenseFirstTimeToolStripMenuItem.Text = "Issue Driving License (First Time)";
-            issueDrivingLicenseFirstTimeToolStripMenuItem.Click += issueDrivingLicenseFirstTimeToolStripMenuItem_Click;
             // 
             // toolStripSeparator5
             // 
@@ -256,7 +256,6 @@
             showLicenseToolStripMenuItem.Name = "showLicenseToolStripMenuItem";
             showLicenseToolStripMenuItem.Size = new Size(245, 22);
             showLicenseToolStripMenuItem.Text = "Show License";
-            showLicenseToolStripMenuItem.Click += showLicenseToolStripMenuItem_Click;
             // 
             // toolStripSeparator6
             // 
@@ -268,7 +267,6 @@
             showPersonLicenseHistoryToolStripMenuItem.Name = "showPersonLicenseHistoryToolStripMenuItem";
             showPersonLicenseHistoryToolStripMenuItem.Size = new Size(245, 22);
             showPersonLicenseHistoryToolStripMenuItem.Text = "Show Person License History";
-            showPersonLicenseHistoryToolStripMenuItem.Click += showPersonLicenseHistoryToolStripMenuItem_Click;
             // 
             // pictureBox1
             // 
@@ -346,7 +344,7 @@
         private ToolStripSeparator toolStripSeparator2;
         private ToolStripMenuItem cancelApplicationToolStripMenuItem;
         private ToolStripSeparator toolStripSeparator3;
-        private ToolStripMenuItem sechduleTestsToolStripMenuItem;
+        private ToolStripMenuItem SechduleTestsMenu;
         private ToolStripSeparator toolStripSeparator4;
         private ToolStripMenuItem issueDrivingLicenseFirstTimeToolStripMenuItem;
         private ToolStripSeparator toolStripSeparator5;

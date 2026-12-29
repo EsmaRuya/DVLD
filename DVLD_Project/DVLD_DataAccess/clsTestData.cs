@@ -58,16 +58,16 @@ namespace DVLD_DataAccess
                                           Tests.TestAppointmentId,
                                           Tests.TestResult,
                                           Tests.Notes,
-                                          Tests.CreatedByUserId
+                                          Tests.CreatedByUserId,
                                           Applications.ApplicantPersonID
                              FROM LocalDrivingLicenseApplications
 
-                             INNER JOIN Tests
-                             ON Tests.TestAppointmentId = TestAppointments.TestAppointmentId
-                             
                              INNER JOIN TestAppointments
                              ON LocalDrivingLicenseApplications.LocalDrivingLicenseApplicationId = TestAppointments.LocalDrivingLicenseApplicationId
-                             
+
+                             INNER JOIN Tests
+                             ON Tests.TestAppointmentId = TestAppointments.TestAppointmentId
+                                         
                              INNER JOIN Applications
                              ON LocalDrivingLicenseApplications.ApplicationId = Applications.ApplicationId
                              WHERE (Applications.ApplicantPersonID = @PersonId)
@@ -148,7 +148,7 @@ namespace DVLD_DataAccess
 
             string query = @"INSERT INTO Tests
                                    (TestAppointmentId, TestResult, Notes, CreatedByUserId) 
-                             VALUE (@TestAppointmentId, @TestResult, @Notes, @CreatedByUserId);
+                             VALUES (@TestAppointmentId, @TestResult, @Notes, @CreatedByUserId);
                                 
                              UPDATE TestAppointments  
                              SET isLocked = 1
@@ -190,9 +190,9 @@ namespace DVLD_DataAccess
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString);
 
             string query = @"UPDATE Tests
-                             SET  TestAppointmentId = @TestAppointmentId
-                                  TestResult = @TestResult
-                                  Notes = @Notes
+                             SET  TestAppointmentId = @TestAppointmentId,
+                                  TestResult = @TestResult,
+                                  Notes = @Notes,
                                   CreatedByUserId = @CreatedByUserId
                              WHERE TestId = @TestId";
 
@@ -200,7 +200,10 @@ namespace DVLD_DataAccess
             cmd.Parameters.AddWithValue("@TestId", TestId);
             cmd.Parameters.AddWithValue("@TestAppointmentId", TestAppointmentId);
             cmd.Parameters.AddWithValue("@TestResult", TestResult);
-            cmd.Parameters.AddWithValue("@Notes", Notes);
+            if(Notes == null)
+                cmd.Parameters.AddWithValue("@Notes", DBNull.Value);
+            else
+                cmd.Parameters.AddWithValue("@Notes", Notes);
             cmd.Parameters.AddWithValue("@CreatedByUserId", CreatedByUserId);
 
             try

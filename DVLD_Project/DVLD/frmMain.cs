@@ -20,7 +20,10 @@ namespace DVLD
 
         private void frmMain_FormClosed(object sender, FormClosedEventArgs e)
         {
-            Application.Exit();
+            //  Application.Exit();
+            clsGlobal.CurrentUser = null;
+            _frmLogin.Show();
+            this.Close();
         }
 
         private void peopleToolStripMenuItem_Click(object sender, EventArgs e)
@@ -76,6 +79,17 @@ namespace DVLD
         {
             frmListLocalDrivingLicenseApplications frm = new frmListLocalDrivingLicenseApplications();
             frm.ShowDialog();
+        }
+
+        private void retakeTestToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmListLocalDrivingLicenseApplications frm = new frmListLocalDrivingLicenseApplications();
+            frm.ShowDialog();
+        }
+
+        private void driversToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
