@@ -119,20 +119,31 @@
 --);
 
 --CREATE TABLE TestAppointments (
---	TestAppointmentId INT PRIMARY KEY NOT NULL,
---	TestTypeId INT NOT NULL,
---	CONSTRAINT FK_TestId
---		FOREIGN KEY (TestTypeId) REFERENCES TestTypes(TestTypeId),
---	LocalDrivingLicenseApplicationId INT NOT NULL,
---	CONSTRAINT FK_ApplicationId
---		FOREIGN KEY  (LocalDrivingLicenseApplicationId) REFERENCES LocalDrivingLicenseApplications(LocalDrivingLicenseApplicationId),
---	AppointmentDate DATETIME NOT NULL,
---	PaidFees MONEY NOT NULL,
---	CreatedByUserId INT NOT NULL,
---	CONSTRAINT FK_UserId
---		FOREIGN KEY (CreatedByUserId) REFERENCES Users(UserId),
---	isLocked BIT NOT NULL
+--    TestAppointmentId INT IDENTITY(1,1) PRIMARY KEY NOT NULL,
+
+--    TestTypeId INT NOT NULL,
+--    CONSTRAINT FK_TestId
+--        FOREIGN KEY (TestTypeId) REFERENCES TestTypes(TestTypeId),
+
+--    LocalDrivingLicenseApplicationId INT NOT NULL,
+--    CONSTRAINT FK_ApplicationId
+--        FOREIGN KEY (LocalDrivingLicenseApplicationId)
+--        REFERENCES LocalDrivingLicenseApplications(LocalDrivingLicenseApplicationId),
+
+--    AppointmentDate DATETIME NOT NULL,
+--    PaidFees MONEY NOT NULL,
+
+--    CreatedByUserId INT NOT NULL,
+--    CONSTRAINT FK_UserId
+--        FOREIGN KEY (CreatedByUserId) REFERENCES Users(UserId),
+
+--    isLocked BIT NOT NULL,
+
+--    RetakeTestApplicationId INT NULL,
+--    CONSTRAINT FK_RetakeTestApplication
+--        FOREIGN KEY (RetakeTestApplicationId) REFERENCES Applications(ApplicationId)
 --);
+
 
 --CREATE TABLE Tests (
 --	TestId INT PRIMARY KEY NOT NULL,
