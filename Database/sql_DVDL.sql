@@ -146,7 +146,7 @@
 
 
 --CREATE TABLE Tests (
---	TestId INT PRIMARY KEY NOT NULL,
+--  TestId INT IDENTITY(1,1) PRIMARY KEY NOT NULL,
 --	TestAppointmentId INT NOT NULL,
 --	CONSTRAINT FK_AppId
 --		FOREIGN KEY (TestAppointmentId) REFERENCES TestAppointments(TestAppointmentId),
@@ -156,6 +156,9 @@
 --	CONSTRAINT FK_CreatedUserId
 --		FOREIGN KEY (CreatedByUserId) REFERENCES Users(UserId)
 --);
+
+--ALTER TABLE Tests
+--ALTER COLUMN Notes NVARCHAR(150) NULL;
 
 --CREATE TABLE Drivers (
 --	DriverId INT IDENTITY(1,1) PRIMARY KEY,
