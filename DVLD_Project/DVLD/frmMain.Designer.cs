@@ -134,6 +134,7 @@
             replacementToolStripMenuItem.Name = "replacementToolStripMenuItem";
             replacementToolStripMenuItem.Size = new Size(386, 26);
             replacementToolStripMenuItem.Text = "Replacement for lost or danaged license";
+            replacementToolStripMenuItem.Click += replacementToolStripMenuItem_Click;
             // 
             // toolStripSeparator1
             // 

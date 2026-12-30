@@ -469,6 +469,7 @@
             // linkShowNewLicenseInfo
             // 
             linkShowNewLicenseInfo.AutoSize = true;
+            linkShowNewLicenseInfo.Enabled = false;
             linkShowNewLicenseInfo.Location = new Point(213, 745);
             linkShowNewLicenseInfo.Name = "linkShowNewLicenseInfo";
             linkShowNewLicenseInfo.Size = new Size(179, 21);
