@@ -94,7 +94,7 @@ namespace DVLD.Applications.Renew_Driver_License
 
             if (!ctrlDriverLicenseInfoWithFilter1.SelectedLicenseInfo.isLicenseExpired())
             {
-                MessageBox.Show($"Selected License is not expired yet, it will expire on {ctrlDriverLicenseInfoWithFilter1.SelectedLicenseInfo.ExpiredDate}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"Selected License is not expired yet, it will expire on {ctrlDriverLicenseInfoWithFilter1.SelectedLicenseInfo.ExpiredDate.ToShortDateString()}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 btnRenew.Enabled = false;
                 return;
             }

@@ -45,13 +45,13 @@ namespace DVLD.Applications.Local_Driving_License
                 dgvListLDLapp.Columns[3].Width = 320;
 
                 dgvListLDLapp.Columns[4].HeaderText = "App Date";
-                dgvListLDLapp.Columns[4].Width = 150;
+                dgvListLDLapp.Columns[4].Width = 120;
 
                 dgvListLDLapp.Columns[5].HeaderText = "Passed Tests";
                 dgvListLDLapp.Columns[5].Width = 140;
 
                 dgvListLDLapp.Columns[6].HeaderText = "Status";
-                dgvListLDLapp.Columns[6].Width = 100;
+                dgvListLDLapp.Columns[6].Width = 120;
             }
 
             cbxFilerBy.SelectedIndex = 0;
