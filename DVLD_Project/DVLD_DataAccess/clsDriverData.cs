@@ -76,8 +76,7 @@ namespace DVLD_DataAccess
             DataTable dt = new DataTable();
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString);
-         // string query = "SELECT * FROM Drivers_View order by FullName";
-            string query = @"SELECT * FROM Drivers";
+          string query = "SELECT * FROM Drivers_View order by FullName";
             SqlCommand cmd = new SqlCommand(query, connection);
 
             try
@@ -103,7 +102,7 @@ namespace DVLD_DataAccess
             int DriverID = -1;
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.connectionString);
-            string query = @"INSET INTO Drivers 
+            string query = @"INSERT INTO Drivers 
                              (PersonID, CreatedByUserID, CreatedDate) 
                              VALUES (@PersonID, @CreatedByUserID, @CreatedDate);
                              SELECT SCOPE_IDENTITY();";

@@ -5,6 +5,7 @@ using DVLD.Users;
 using DVLD.Applications.Application_Types;
 using DVLD.Tests.Test_Types;
 using DVLD.Applications.Local_Driving_License;
+using DVLD.Applications.Renew_Driver_License;
 
 namespace DVLD
 {
@@ -90,6 +91,12 @@ namespace DVLD
         private void driversToolStripMenuItem_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void renewDrivingLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmRenewLocalDrivingLicenseApplication frm = new frmRenewLocalDrivingLicenseApplication();
+            frm.ShowDialog();
         }
     }
 }

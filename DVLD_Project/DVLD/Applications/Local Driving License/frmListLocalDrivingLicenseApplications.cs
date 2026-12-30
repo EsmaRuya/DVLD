@@ -1,8 +1,9 @@
-﻿using DVLD.Tests;
+﻿using DVLD.Licenses;
+using DVLD.Licenses.Local_Licenses;
+using DVLD.Tests;
 using DVLD_Business;
 using System;
 using System.Data;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace DVLD.Applications.Local_Driving_License
 {
@@ -208,7 +209,7 @@ namespace DVLD.Applications.Local_Driving_License
         }
 
         private void sechduleStreetTestToolStripMenuItem_Click(object sender, EventArgs e)
-        { 
+        {
             _ScheduleTest(clsTestType.enTestType.StreetTest);
         }
 
@@ -240,7 +241,7 @@ namespace DVLD.Applications.Local_Driving_License
 
             SechduleTestsMenu.Enabled = (!PassedVisionTest || !PassedWrittenTest || !PassedStreetTest) && (LocalDrivingLicenseApplication.ApplicationStatus == clsApplication.enApplicationStatus.New);
 
-            if(SechduleTestsMenu.Enabled)
+            if (SechduleTestsMenu.Enabled)
             {
                 schuduleVisionTestToolStripMenuItem.Enabled = !PassedVisionTest;
 
@@ -248,6 +249,30 @@ namespace DVLD.Applications.Local_Driving_License
 
                 sechduleStreetTestToolStripMenuItem.Enabled = PassedVisionTest && PassedWrittenTest && !PassedStreetTest;
             }
+        }
+
+        private void issueDrivingLicenseFirstTimeToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int LocalDrivingLicenseApplicationID = (int)dgvListLDLapp.CurrentRow.Cells[0].Value;
+
+            frmIssueDriverLicenseForTheFirstTime frm = new frmIssueDriverLicenseForTheFirstTime(LocalDrivingLicenseApplicationID);
+            frm.ShowDialog();
+
+            _RefreshLocalDrivingLicensesList();
+        }
+
+        private void showLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int LocalDrivingLicenseApplicationID = (int)dgvListLDLapp.CurrentRow.Cells[0].Value;
+
+            frmShowLicenseInfo frm = new frmShowLicenseInfo(LocalDrivingLicenseApplicationID);
+            frm.ShowDialog();
+            _RefreshLocalDrivingLicensesList();
+        }
+
+        private void showPersonLicenseHistoryToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            // later
         }
     }
 }
