@@ -45,13 +45,13 @@ namespace DVLD.Applications.Local_Driving_License
                 dgvListLDLapp.Columns[3].Width = 320;
 
                 dgvListLDLapp.Columns[4].HeaderText = "App Date";
-                dgvListLDLapp.Columns[4].Width = 170;
+                dgvListLDLapp.Columns[4].Width = 150;
 
                 dgvListLDLapp.Columns[5].HeaderText = "Passed Tests";
                 dgvListLDLapp.Columns[5].Width = 140;
 
                 dgvListLDLapp.Columns[6].HeaderText = "Status";
-                dgvListLDLapp.Columns[6].Width = 80;
+                dgvListLDLapp.Columns[6].Width = 100;
             }
 
             cbxFilerBy.SelectedIndex = 0;
@@ -265,9 +265,18 @@ namespace DVLD.Applications.Local_Driving_License
         {
             int LocalDrivingLicenseApplicationID = (int)dgvListLDLapp.CurrentRow.Cells[0].Value;
 
-            frmShowLicenseInfo frm = new frmShowLicenseInfo(LocalDrivingLicenseApplicationID);
-            frm.ShowDialog();
-            _RefreshLocalDrivingLicensesList();
+            int LicenseID = clsLocalDrivingLicenseApplication.FindByLocalDrivingApplicationLicenseID(LocalDrivingLicenseApplicationID).GetActiveLicenseID();
+
+            if(LicenseID != -1)
+            {
+                frmShowLicenseInfo frm = new frmShowLicenseInfo(LicenseID);
+                frm.ShowDialog();
+            }
+            else
+            {
+                MessageBox.Show("Not Found!", "No License", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void showPersonLicenseHistoryToolStripMenuItem_Click(object sender, EventArgs e)

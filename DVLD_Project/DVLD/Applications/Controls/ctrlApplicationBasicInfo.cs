@@ -1,4 +1,5 @@
-﻿using DVLD_Business;
+﻿using DVLD.People;
+using DVLD_Business;
 using System;
 
 namespace DVLD.Applications.Controls
@@ -60,8 +61,7 @@ namespace DVLD.Applications.Controls
 
         private void linkViewPersonInfo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            // Later
-            Form frm = new Form();
+            frmShowPersonInfo frm = new frmShowPersonInfo(_Application.ApplicantPersonID);
             frm.ShowDialog();
 
             LoadApplicationInfo(_ApplicationID);

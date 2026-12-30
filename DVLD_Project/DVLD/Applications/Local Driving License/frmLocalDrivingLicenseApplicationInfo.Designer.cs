@@ -66,7 +66,10 @@
             ClientSize = new Size(1054, 554);
             Controls.Add(btnClose);
             Controls.Add(ctrlDrivingLicenseApplicationInfo);
+            MaximizeBox = false;
+            MinimizeBox = false;
             Name = "frmLocalDrivingLicenseApplicationInfo";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Local Driving License Application Info";
             Resize += frmLocalDrivingLicenseApplicationInfo_Resize;
             ResumeLayout(false);

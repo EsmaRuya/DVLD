@@ -96,8 +96,8 @@ namespace DVLD_DataAccess
                 connection.Open();
                 object result = cmd.ExecuteScalar();
 
-                if (result != null)
-                    LicenseId = 0;
+                if (result != null && int.TryParse(result.ToString(), out int insretedID))
+                    LicenseId = insretedID;
 
                 connection.Close();
             }
